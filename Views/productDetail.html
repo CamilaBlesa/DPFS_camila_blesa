@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbie: Edición Coleccionista — CamiStar ★</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/camistar.css">
+  <script defer src="../scripts/ui.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">CamiStar ★</a>
+
+      <form class="header-search" role="search" action="index.html">
+        <label class="visually-hidden" for="nav-search">Buscar película</label>
+        <input id="nav-search" name="q" type="search" enterkeyhint="search" placeholder="🔍 Buscar película, género o director...">
+      </form>
+
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Catálogo</a></li>
+          <li><a href="productDetail.html" aria-current="page">Estrenos</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="login.html">Ingresar</a></li>
+          <li><a class="nav-register" href="register.html">Crear cuenta</a></li>
+          <li><a class="nav-cart" href="productCart.html">🛒 Carrito (2)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="index.html">Inicio</a> / Comedia &amp; Fantasía / Barbie: Edición Coleccionista
+    </nav>
+
+    <section class="detail-card" aria-labelledby="movie-heading">
+      <div class="detail-poster">
+        <span class="badge badge-primary">4K ULTRA HD · SUB + DOBLADA</span>
+        <div class="poster-center">
+          <div class="play-circle" aria-hidden="true">▶</div>
+          <span class="poster-label">AFICHE OFICIAL DE LA PELÍCULA</span>
+          <a class="btn btn-secondary" href="#trailer">Ver tráiler (1:45)</a>
+        </div>
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--pink-deep);">★ Incluye link de acceso privado + descarga MP4</span>
+      </div>
+
+      <div class="detail-info">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <span class="badge badge-vibrant">★ ENTREGA INMEDIATA POR MAIL</span>
+          <span class="badge badge-pastel">Comedia · Fantasía</span>
+        </div>
+
+        <h1 id="movie-heading" class="page-title">Barbie: Edición Coleccionista</h1>
+        <p class="muted" style="margin: 0;">Dirección: Greta Gerwig · Año: 2023 · Duración: 114 min · ★★★★★ 4.9 (328 opiniones)</p>
+
+        <div class="price-box">
+          <div>
+            <div class="price-amount">$ 3.900 ARS</div>
+            <small>Pago único · Sin suscripción mensual · URL activa en 60 segundos</small>
+          </div>
+          <span class="badge badge-primary">20% OFF HOY</span>
+        </div>
+
+        <form action="productCart.html" class="form-stack">
+          <div class="field">
+            <label>Elegí tu formato de pase digital:</label>
+            <div class="edition-options">
+              <label class="edition-radio">
+                <input type="radio" name="edition" value="hd7">
+                <span>Estándar HD (URL 7 días) · $2.600</span>
+              </label>
+              <label class="edition-radio">
+                <input type="radio" name="edition" value="4k" checked>
+                <span>✓ 4K Ilimitada (URL permanente) · $3.900</span>
+              </label>
+              <label class="edition-radio">
+                <input type="radio" name="edition" value="gift">
+                <span>Pack Regalo (URL + Dedicatoria) · $4.400</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mail-callout">
+            <strong style="color: var(--pink-deep);">✉ ¿Cómo te llega la película?</strong>
+            <p style="margin: 0.35rem 0 0; font-size: 0.875rem;">Al completar tu compra te enviamos un correo automático con tu URL privada cifrada, código de acceso y botón de reproducción directa en TV, notebook o celular.</p>
+          </div>
+
+          <div class="hero-actions">
+            <button type="submit" class="btn btn-primary">Comprar ahora y recibir URL por mail</button>
+            <a class="btn btn-secondary" href="productCart.html">🛒 Agregar al carrito</a>
+          </div>
+        </form>
+
+        <div>
+          <h2 style="font-size: 1.05rem; margin-block-end: 0.4rem;">Sinopsis</h2>
+          <p style="margin: 0 0 0.5rem; font-size: 0.92rem;">Vivir en Barbieland significa ser perfecto en un lugar perfecto... hasta que una crisis existencial lleva a Barbie y Ken a explorar el mundo real en una aventura llena de humor, música y color rosa.</p>
+          <p class="muted" style="margin: 0; font-size: 0.82rem; font-weight: 600;">Audios: Inglés 5.1 / Español Latino · Subtítulos: Español / Inglés · Formato: Streaming URL + MP4</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-wrap">
+      <div class="section-header">
+        <h2 class="section-title">También te puede gustar</h2>
+      </div>
+      <div class="movie-grid">
+        <article class="movie-card">
+          <a class="movie-poster" href="productDetail.html">
+            <span class="badge badge-primary">HD · MÁS VENDIDA</span>
+            <span class="poster-label">▶ LA LA LAND</span>
+            <span class="rating-chip">★ 4.9</span>
+          </a>
+          <span class="movie-meta">Musical · 2016 · 128 min</span>
+          <a class="movie-title" href="productDetail.html">La La Land (Remaster)</a>
+          <p class="movie-desc">Incluye audio original 5.1 y acceso permanente.</p>
+          <div class="movie-bottom">
+            <span class="movie-price">$ 2.800</span>
+            <a class="btn btn-primary" href="productCart.html">+ Carrito</a>
+          </div>
+        </article>
+        <article class="movie-card">
+          <a class="movie-poster" href="productDetail.html">
+            <span class="badge badge-primary">4K · ESTRENO</span>
+            <span class="poster-label">▶ MEAN GIRLS</span>
+            <span class="rating-chip">★ 4.8</span>
+          </a>
+          <span class="movie-meta">Comedia · 2004 · 97 min</span>
+          <a class="movie-title" href="productDetail.html">Mean Girls: Pink Classics</a>
+          <p class="movie-desc">Versión restaurada lista para reproducir desde tu mail.</p>
+          <div class="movie-bottom">
+            <span class="movie-price">$ 2.500</span>
+            <a class="btn btn-primary" href="productCart.html">+ Carrito</a>
+          </div>
+        </article>
+        <article class="movie-card">
+          <a class="movie-poster" href="productDetail.html">
+            <span class="badge badge-primary">4K · PACK</span>
+            <span class="poster-label">▶ LEGALMENTE RUBIA</span>
+            <span class="rating-chip">★ 4.8</span>
+          </a>
+          <span class="movie-meta">Comedia · 2001 · 96 min</span>
+          <a class="movie-title" href="productDetail.html">Legalmente Rubia</a>
+          <p class="movie-desc">Pase digital ilimitado + link regalable para amigas.</p>
+          <div class="movie-bottom">
+            <span class="movie-price">$ 2.400</span>
+            <a class="btn btn-primary" href="productCart.html">+ Carrito</a>
+          </div>
+        </article>
+        <article class="movie-card">
+          <a class="movie-poster" href="productDetail.html">
+            <span class="badge badge-primary">4K · ROMANCE</span>
+            <span class="poster-label">▶ ORGULLO Y PREJUICIO</span>
+            <span class="rating-chip">★ 4.9</span>
+          </a>
+          <span class="movie-meta">Romance · 2005 · 129 min</span>
+          <a class="movie-title" href="productDetail.html">Orgullo y Prejuicio</a>
+          <p class="movie-desc">Edición especial con enlace directo al reproductor.</p>
+          <div class="movie-bottom">
+            <span class="movie-price">$ 2.600</span>
+            <a class="btn btn-primary" href="productCart.html">+ Carrito</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="site-logo" href="index.html">CamiStar ★</a>
+          <p class="muted">Tu cine digital rosa: comprás tu película online y recibís la URL privada directo en tu correo en segundos.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Explorar</h3>
+          <ul>
+            <li><a href="index.html">Inicio / Catálogo</a></li>
+            <li><a href="productDetail.html">Estrenos 4K</a></li>
+            <li><a href="index.html#como-funciona">Cómo funciona el envío</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Mi Cuenta</h3>
+          <ul>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="register.html">Registrarme</a></li>
+            <li><a href="productCart.html">Mi carrito de compras</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Envío Digital</h3>
+          <ul>
+            <li>✉ hola@camistar.com.ar</li>
+            <li>⚡ Entrega automática &lt; 60 seg</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CamiStar · E-commerce de Películas Digitales · Proyecto Full Stack Camila Blesa</span>
+        <span style="color: var(--pink-primary); font-weight: 600;">Hecho con ♥ en tonos rosa</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

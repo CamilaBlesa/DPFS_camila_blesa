@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta — CamiStar ★</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/camistar.css">
+  <script defer src="../scripts/ui.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">CamiStar ★</a>
+
+      <form class="header-search" role="search" action="index.html">
+        <label class="visually-hidden" for="nav-search">Buscar película</label>
+        <input id="nav-search" name="q" type="search" enterkeyhint="search" placeholder="🔍 Buscar película, género o director...">
+      </form>
+
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Catálogo</a></li>
+          <li><a href="index.html#estrenos">Estrenos</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="login.html">Ingresar</a></li>
+          <li><a class="nav-register" href="register.html" aria-current="page">Crear cuenta</a></li>
+          <li><a class="nav-cart" href="productCart.html">🛒 Carrito (2)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container auth-center">
+    <section class="register-card" aria-labelledby="register-heading">
+      <aside class="register-brand-panel">
+        <div>
+          <span class="badge badge-primary">★ CLUB CAMISTAR</span>
+          <h2 class="section-title" style="margin-block: 0.85rem 0.6rem;">Sumate al cine digital más rosa</h2>
+          <p style="margin: 0; font-size: 0.92rem;">Creá tu cuenta gratis en 1 minuto para guardar tu historial de películas y recibir estrenos en tu mail.</p>
+        </div>
+
+        <div class="form-stack" style="gap: 0.7rem;">
+          <div class="perk-item">✉ Acceso a todas tus URLs compradas</div>
+          <div class="perk-item">🎁 15% OFF de bienvenida en tu 1° peli</div>
+          <div class="perk-item">💖 Guardá favoritas y listas para noches de cine</div>
+        </div>
+      </aside>
+
+      <div>
+        <h1 id="register-heading" class="page-title">Crear tu cuenta</h1>
+        <p class="muted" style="margin-block: 0.35rem 1.25rem;">Usá el correo donde querés recibir los links de tus películas.</p>
+
+        <form action="login.html" method="post" class="form-stack">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="firstName">Nombre</label>
+              <input id="firstName" name="firstName" type="text" class="input-control" autocomplete="given-name" enterkeyhint="next" required placeholder="Camila" data-error="firstName-error">
+              <div id="firstName-error" class="error-msg"><span role="img" aria-label="Error">❌</span> Ingresá tu nombre.</div>
+            </div>
+
+            <div class="field">
+              <label for="lastName">Apellido</label>
+              <input id="lastName" name="lastName" type="text" class="input-control" autocomplete="family-name" enterkeyhint="next" required placeholder="Blesa" data-error="lastName-error">
+              <div id="lastName-error" class="error-msg"><span role="img" aria-label="Error">❌</span> Ingresá tu apellido.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Email (recibirás aquí tus URLs)</label>
+            <span id="reg-email-hint" class="hint">Formato: camila@ejemplo.com</span>
+            <input
+              id="reg-email"
+              name="email"
+              type="email"
+              class="input-control"
+              autocomplete="username"
+              spellcheck="false"
+              enterkeyhint="next"
+              required
+              placeholder="camila@ejemplo.com"
+              aria-describedby="reg-email-hint"
+              data-error="reg-email-error"
+            >
+            <div id="reg-email-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> Ingresá un correo válido (por ejemplo: tuemail@ejemplo.com).
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="new-password">Contraseña</label>
+            <ul id="password-rules" class="rules-list">
+              <li>Mínimo 8 caracteres</li>
+              <li>Al menos una mayúscula, una minúscula y un número</li>
+            </ul>
+            <div class="password-wrap">
+              <input
+                id="new-password"
+                name="password"
+                type="password"
+                class="input-control"
+                autocomplete="new-password"
+                minlength="8"
+                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                enterkeyhint="done"
+                required
+                aria-describedby="password-rules"
+                data-error="new-password-error"
+              >
+              <button type="button" class="toggle-password" aria-controls="new-password" aria-pressed="false">Mostrar</button>
+            </div>
+            <div id="new-password-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> La contraseña debe cumplir los requisitos de arriba.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="avatar">Foto de perfil / Avatar (opcional)</label>
+            <div class="upload-box">
+              <span class="muted" style="font-size: 0.85rem;">📷 JPG o PNG para tu perfil</span>
+              <input id="avatar" name="avatar" type="file" accept="image/png, image/jpeg, image/webp">
+            </div>
+          </div>
+
+          <label class="check-label" for="terms">
+            <input id="terms" name="terms" type="checkbox" required>
+            <span>Acepto los Términos y Condiciones y quiero recibir novedades rosa de CamiStar.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full">Crear mi cuenta CamiStar ★</button>
+          <p style="text-align: center; margin: 0.25rem 0 0; font-size: 0.9rem;">
+            ¿Ya tenés cuenta? <a href="login.html" style="color: var(--pink-deep); font-weight: 700;">Iniciá sesión acá →</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="site-logo" href="index.html">CamiStar ★</a>
+          <p class="muted">Tu cine digital rosa: comprás tu película online y recibís la URL privada directo en tu correo en segundos.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Explorar</h3>
+          <ul>
+            <li><a href="index.html">Inicio / Catálogo</a></li>
+            <li><a href="productDetail.html">Estrenos 4K</a></li>
+            <li><a href="index.html#como-funciona">Cómo funciona el envío</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Mi Cuenta</h3>
+          <ul>
+            <li><a href="login.html">Iniciar sesión</a></li>
+            <li><a href="register.html">Registrarme</a></li>
+            <li><a href="productCart.html">Mi carrito de compras</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Envío Digital</h3>
+          <ul>
+            <li>✉ hola@camistar.com.ar</li>
+            <li>⚡ Entrega automática &lt; 60 seg</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CamiStar · E-commerce de Películas Digitales · Proyecto Full Stack Camila Blesa</span>
+        <span style="color: var(--pink-primary); font-weight: 600;">Hecho con ♥ en tonos rosa</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
