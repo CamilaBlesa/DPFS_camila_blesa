@@ -1,0 +1,65 @@
+# CamiStar ★ — Cine Digital en un Clic
+
+> **Proyecto Integrador — Desafío Profesional Full Stack (Digital House)**  
+> Repositorio: `DPFS_camila_blesa` · Autoría: **Camila Blesa**
+
+---
+
+## 🎬 Temática del Marketplace
+
+**CamiStar** es un e-commerce de **películas digitales online con entrega inmediata por correo electrónico**.  
+El usuario explora el catálogo por género, calidad o edición, realiza un pago único (sin suscripciones mensuales) y, al instante de confirmar la compra, recibe en su email una **URL privada de acceso** para ver la película online o regalarla con dedicatoria.
+
+### ¿Qué productos/servicios se ofrecen?
+- **Pases digitales de películas** en distintas ediciones (`Estándar HD - URL 7 días`, `4K Ilimitada - URL permanente`, `Pack Regalo - URL + dedicatoria por mail`).
+- Catálogo curado de estrenos, clásicos, romances, comedias, musicales, drama y animación.
+
+### 🎯 Público objetivo
+Personas de **18 a 40 años** amantes del cine, las series y la estética pop/aesthetic que buscan ver una película puntual en alta calidad **sin pagar una suscripción mensual fija**, o enviar una peli digital como regalo original por email.
+
+---
+
+## 👩‍💻 Sobre mí (Autora)
+
+¡Hola! Soy **Camila Blesa**, estudiante de **Programación Web Full Stack** en Digital House.  
+Me apasiona combinar el desarrollo backend y frontend (Node.js, Express, MySQL/Sequelize y React) con diseños cuidados y con personalidad propia: por eso **CamiStar** nace con una identidad **100% rosa** (pasteles suaves para lectura cómoda y fucsias vibrantes para destacar acciones clave).
+
+---
+
+## 🌐 Sitios de referencia (Inspiración)
+
+1. **[MUBI](https://mubi.com/)** — Referencia principal por su curaduría editorial de películas, fichas detalladas con sinopsis, dirección, duración y fuerte foco visual en el afiche de cada título.
+2. **[Apple TV (Tienda de Películas)](https://tv.apple.com/)** — Inspiración para el modelo de **compra/alquiler individual sin suscripción obligatoria**, selector claro de formato (HD / 4K) y jerarquía limpia de botones de compra.
+3. **[Letterboxd](https://letterboxd.com/)** — Referencia en comunidad cinéfila: presentación de calificaciones con estrellas, reseñas rápidas, etiquetas de año/género y descubrimiento ágil de títulos relacionados.
+4. **[Glossier](https://www.glossier.com/)** — Inspiración directa para la **estética visual en tonos rosa**: uso equilibrado de fondos blush pastel, tarjetas blancas limpias, tipografía editorial combinada con sans-serif moderna y acentos fuertes en botones clave.
+5. **[Gumroad](https://gumroad.com/)** — Referencia funcional para la **entrega digital automática por email** tras el checkout (flujo simple de carrito → ingreso de correo destino → envío inmediato de URL).
+
+---
+
+## 🎨 Wireframes y Diseño
+
+- **Figma interactivo (Paleta + Componentes + 5 pantallas):**  
+  https://www.figma.com/design/fU8ImgoRhvtG0X1BLVvXKG
+- Exportaciones y detalle de pantallas: [`wireframes/README.md`](./wireframes/README.md)
+- Guía de colores y tipografía: [`design/paleta_y_tipografia.md`](./design/paleta_y_tipografia.md)
+
+### Pantallas incluidas (Sprint 1)
+1. **Home** (`01_home.png`) — Hero de lanzamiento, filtros por género, grilla de estrenos, sección *¿Cómo funciona CamiStar?* y recomendadas.
+2. **Detalle de Producto** (`02_productDetail.png`) — Afiche, trailer, precio destacado, selector de edición/URL, aviso de envío por mail y sinopsis.
+3. **Carrito de Compras** (`03_productCart.png`) — Listado de películas, selector de cantidad, cupón de descuento e ingreso del email destino de las URLs.
+4. **Registro** (`04_register.png`) — Formulario completo (nombre, apellido, email para URLs, contraseña y subida de avatar) + beneficios del Club CamiStar.
+5. **Login** (`05_login.png`) — Acceso rápido con email, contraseña y opción *Recordarme*.
+
+---
+
+## 📋 Tablero de trabajo (Sprint 2)
+
+- *Tablero Trello / GitHub Projects:* *(se agregará el enlace en Sprint 2)*
+
+---
+
+## 🚀 Stack planificado del proyecto
+
+- **Frontend:** HTML5, CSS3 responsive, JavaScript, EJS y Dashboard final en React.
+- **Backend:** Node.js + Express, Multer, Bcryptjs, Express-Session, Express-Validator.
+- **Base de datos:** MySQL + Sequelize ORM.
