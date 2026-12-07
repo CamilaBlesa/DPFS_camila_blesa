@@ -1,0 +1,100 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <span class="badge badge-primary">★ ESTRENO DIGITAL · ENTREGA INSTANTÁNEA POR EMAIL</span>
+        <h1 id="hero-heading" class="hero-title">Tus películas favoritas, directo a tu mail en un clic</h1>
+        <p class="muted">Elegí una peli en CamiStar, pagala una sola vez y recibí en tu correo la URL privada en Full HD o 4K para verla cuando quieras, sin suscripciones mensuales.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/products">Explorar catálogo →</a>
+          <a class="btn btn-secondary" href="#como-funciona">¿Cómo recibo mi URL?</a>
+        </div>
+        <div class="hero-trust">
+          <span class="trust-pill">✉ Link privado al instante</span>
+          <span class="trust-pill">🎬 Calidad 4K + Subtítulos</span>
+          <span class="trust-pill">🎁 Podés regalar URLs</span>
+        </div>
+      </div>
+
+      <% if (heroMovie) { %>
+        <article class="hero-featured">
+          <div class="featured-top">
+            <span class="badge badge-deep">★ DESTACADA DE LA SEMANA</span>
+            <span class="badge badge-pastel">$ <%= Number(heroMovie.price).toLocaleString('es-AR') %> ARS</span>
+          </div>
+          <div class="poster-center">
+            <div class="play-circle" aria-hidden="true">▶</div>
+            <span class="poster-label">PORTADA DESTACADA · <%= heroMovie.name.toUpperCase() %></span>
+          </div>
+          <div class="featured-footer">
+            <strong><%= heroMovie.name %></strong>
+            <a class="section-link" href="/products/<%= heroMovie.id %>">Comprar URL →</a>
+          </div>
+        </article>
+      <% } %>
+    </section>
+
+    <nav class="filter-strip" aria-label="Filtrar por género">
+      <a class="filter-pill is-active" href="/products">Todas (<%= totalCount %>)</a>
+      <% ['Romance', 'Comedia', 'Drama', 'Musicales', 'Clásicos Rosa', 'Animación'].forEach((cat) => { %>
+        <a class="filter-pill" href="/products?category=<%= encodeURIComponent(cat) %>"><%= cat %></a>
+      <% }) %>
+    </nav>
+
+    <section id="estrenos" class="catalog-wrap">
+      <div class="section-header">
+        <h2 class="section-title">Estrenos con envío inmediato por mail</h2>
+        <a class="section-link" href="/products">Ver catálogo completo →</a>
+      </div>
+
+      <div class="movie-grid">
+        <% featuredMovies.forEach((movie) => { %>
+          <%- include('../partials/movieCard', { movie }) %>
+        <% }) %>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="how-banner">
+      <h2 class="section-title">¿Cómo funciona CamiStar?</h2>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Elegís tu película</h3>
+            <p>Explorá por género, calidad HD/4K o edición y sumala al carrito.</p>
+          </div>
+        </article>
+        <article class="step-card">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Ingresás tu email</h3>
+            <p>Indicás el correo donde querés recibir el acceso (tuyo o de regalo).</p>
+          </div>
+        </article>
+        <article class="step-card">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Recibís tu URL privada</h3>
+            <p>En segundos llega tu link personal para ver la peli online sin límites.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-wrap">
+      <div class="section-header">
+        <h2 class="section-title">Recomendadas para tu noche de cine</h2>
+        <span class="badge badge-vibrant">-15% llevando 2 o más URLs</span>
+      </div>
+
+      <div class="movie-grid">
+        <% recommendedMovies.forEach((movie) => { %>
+          <%- include('../partials/movieCard', { movie }) %>
+        <% }) %>
+      </div>
+    </section>
+  </main>
+
+<%- include('../partials/footer') %>

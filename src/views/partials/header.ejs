@@ -1,0 +1,36 @@
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/">CamiStar ★</a>
+
+      <search class="header-search">
+        <form action="/products" method="GET" role="search">
+          <label class="visually-hidden" for="nav-search">Buscar película</label>
+          <input
+            id="nav-search"
+            name="q"
+            type="search"
+            enterkeyhint="search"
+            spellcheck="false"
+            value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+            placeholder="🔍 Buscar película, género o director..."
+          >
+        </form>
+      </search>
+
+      <nav class="site-nav" aria-label="Principal">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/" <% if (activePage === 'home') { %>aria-current="page"<% } %>>Inicio</a></li>
+          <li><a href="/products" <% if (activePage === 'products') { %>aria-current="page"<% } %>>Catálogo</a></li>
+          <li><a href="/products/create" <% if (activePage === 'create') { %>aria-current="page"<% } %>>+ Publicar</a></li>
+          <li><a href="/users/login" <% if (activePage === 'login') { %>aria-current="page"<% } %>>Ingresar</a></li>
+          <li><a class="nav-register" href="/users/register" <% if (activePage === 'register') { %>aria-current="page"<% } %>>Crear cuenta</a></li>
+          <li><a class="nav-cart" href="/cart" <% if (activePage === 'cart') { %>aria-current="page"<% } %>>🛒 Carrito (2)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>

@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+  <main class="container">
+    <div class="section-header" style="margin-block-end: 1.5rem;">
+      <div>
+        <h1 class="page-title">Catálogo de Películas Digitales ★</h1>
+        <p class="muted" style="margin: 0.25rem 0 0;">
+          Mostrando <strong><%= movies.length %></strong> película<%= movies.length === 1 ? '' : 's' %>
+          <% if (activeCategory) { %> en <strong><%= activeCategory %></strong><% } %>
+          <% if (searchQuery) { %> para "<%= searchQuery %>"<% } %>
+        </p>
+      </div>
+      <a class="btn btn-primary" href="/products/create">+ Publicar nueva película</a>
+    </div>
+
+    <nav class="filter-strip" aria-label="Filtrar por género">
+      <a class="filter-pill <%= !activeCategory ? 'is-active' : '' %>" href="/products">Todas</a>
+      <% ['Romance', 'Comedia', 'Drama', 'Musicales', 'Clásicos Rosa', 'Animación'].forEach((cat) => { %>
+        <a
+          class="filter-pill <%= activeCategory === cat ? 'is-active' : '' %>"
+          href="/products?category=<%= encodeURIComponent(cat) %>"
+        ><%= cat %></a>
+      <% }) %>
+    </nav>
+
+    <% if (movies.length === 0) { %>
+      <section class="how-banner" style="text-align: center;">
+        <h2 class="section-title">No encontramos películas con ese filtro</h2>
+        <p class="muted">Probá limpiar la búsqueda o publicar una nueva película en el catálogo.</p>
+        <div class="hero-actions" style="justify-content: center; margin-block-start: 1rem;">
+          <a class="btn btn-secondary" href="/products">Ver todas</a>
+          <a class="btn btn-primary" href="/products/create">+ Publicar película</a>
+        </div>
+      </section>
+    <% } else { %>
+      <section class="catalog-wrap">
+        <div class="movie-grid">
+          <% movies.forEach((movie) => { %>
+            <%- include('../partials/movieCard', { movie }) %>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+  </main>
+
+<%- include('../partials/footer') %>

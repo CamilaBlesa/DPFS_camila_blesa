@@ -1,0 +1,71 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+  <main class="container auth-center">
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="login-banner">
+        <span class="site-logo" style="font-size: 1.5rem;">CamiStar ★</span>
+        <h1 id="login-heading" class="section-title" style="margin-block: 0.35rem 0.25rem;">¡Qué lindo verte de nuevo!</h1>
+        <p class="muted" style="margin: 0; font-size: 0.875rem;">Ingresá para ver tus películas y reenviar tus URLs al mail.</p>
+      </div>
+
+      <form action="/" method="GET" class="form-stack" aria-labelledby="login-heading">
+        <div class="field">
+          <label for="login-email">Email <span aria-hidden="true">*</span></label>
+          <span id="login-email-hint" class="hint">El correo con el que te registraste</span>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            class="input-control"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            placeholder="camila@ejemplo.com"
+            aria-describedby="login-email-hint"
+            data-error="login-email-error"
+          >
+          <div id="login-email-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Ingresá un correo válido (ejemplo@correo.com).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="current-password">Contraseña <span aria-hidden="true">*</span></label>
+          <div class="password-wrap">
+            <input
+              id="current-password"
+              name="password"
+              type="password"
+              class="input-control"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              required
+              data-error="login-password-error"
+            >
+            <button type="button" class="toggle-password" aria-controls="current-password" aria-pressed="false">Mostrar</button>
+          </div>
+          <div id="login-password-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Ingresá tu contraseña.
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <label class="check-label" for="remember">
+            <input id="remember" name="remember" type="checkbox">
+            <span>Recordarme en este equipo</span>
+          </label>
+          <a href="#recuperar" style="font-size: 0.85rem; font-weight: 700; color: var(--pink-primary); text-decoration: none;">¿Olvidaste tu clave?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Ingresar a CamiStar ★</button>
+
+        <div class="divider-line">o si es tu primera vez</div>
+
+        <a href="/users/register" class="btn btn-secondary btn-full">Crear una cuenta gratis</a>
+      </form>
+    </section>
+  </main>
+
+<%- include('../partials/footer') %>

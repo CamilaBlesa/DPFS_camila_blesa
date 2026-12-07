@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+  <main class="container auth-center">
+    <section class="login-card" style="inline-size: min(100%, 720px);" aria-labelledby="edit-heading">
+      <div class="login-banner">
+        <span class="badge badge-deep">EDITAR PELÍCULA #<%= movie.id %></span>
+        <h1 id="edit-heading" class="page-title" style="margin-block: 0.4rem 0.25rem;">Editar "<%= movie.name %>"</h1>
+        <p class="muted" style="margin: 0;">Modificá cualquier campo del catálogo y guardá los cambios.</p>
+      </div>
+
+      <form action="/products/<%= movie.id %>?_method=PUT" method="POST" enctype="multipart/form-data" class="form-stack" aria-labelledby="edit-heading">
+        <%- include('../partials/productFormFields', { movie }) %>
+
+        <div class="hero-actions" style="margin-block-start: 0.5rem;">
+          <button type="submit" class="btn btn-primary">Guardar cambios ★</button>
+          <a class="btn btn-secondary" href="/products/<%= movie.id %>">Volver al detalle</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+<%- include('../partials/footer') %>

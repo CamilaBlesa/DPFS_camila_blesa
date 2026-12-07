@@ -1,0 +1,106 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+  <main class="container">
+    <h1 class="page-title">Tu Carrito CamiStar ★</h1>
+    <p class="muted" style="margin-block: 0.35rem 1.75rem;">Revisá tus películas seleccionadas y confirmá el correo donde recibirás tus URLs privadas.</p>
+
+    <div class="cart-layout">
+      <section class="cart-items" aria-label="Películas en tu carrito">
+        <article class="cart-item">
+          <div class="cart-thumb">▶<br>BARBIE (2023)</div>
+          <div class="cart-item-info">
+            <h2 style="font-size: 1.1rem; color: var(--text-plum);">Barbie: Edición Coleccionista</h2>
+            <p class="muted" style="margin: 0.2rem 0 0.5rem; font-size: 0.85rem;">4K Ilimitada · Link Permanente</p>
+            <span class="badge badge-pastel">✉ Envío inmediato por mail</span>
+          </div>
+          <div class="qty-stepper" aria-label="Cantidad">
+            <button type="button" class="btn-pastel" style="border:0; background:transparent; padding:0.15rem 0.4rem;" aria-label="Restar uno">−</button>
+            <span>1</span>
+            <button type="button" class="btn-pastel" style="border:0; background:transparent; padding:0.15rem 0.4rem;" aria-label="Sumar uno">+</button>
+          </div>
+          <div style="text-align: end;">
+            <div class="movie-price">$ 3.900</div>
+            <button type="button" style="border:0; background:transparent; color:var(--text-mauve); font-size:0.8rem; cursor:pointer; padding:0;">Eliminar ✕</button>
+          </div>
+        </article>
+
+        <article class="cart-item">
+          <div class="cart-thumb">▶<br>LA LA LAND</div>
+          <div class="cart-item-info">
+            <h2 style="font-size: 1.1rem; color: var(--text-plum);">La La Land (Remaster)</h2>
+            <p class="muted" style="margin: 0.2rem 0 0.5rem; font-size: 0.85rem;">Full HD · Audio 5.1 + Sub ES</p>
+            <span class="badge badge-pastel">✉ Envío inmediato por mail</span>
+          </div>
+          <div class="qty-stepper" aria-label="Cantidad">
+            <button type="button" class="btn-pastel" style="border:0; background:transparent; padding:0.15rem 0.4rem;" aria-label="Restar uno">−</button>
+            <span>1</span>
+            <button type="button" class="btn-pastel" style="border:0; background:transparent; padding:0.15rem 0.4rem;" aria-label="Sumar uno">+</button>
+          </div>
+          <div style="text-align: end;">
+            <div class="movie-price">$ 2.800</div>
+            <button type="button" style="border:0; background:transparent; color:var(--text-mauve); font-size:0.8rem; cursor:pointer; padding:0;">Eliminar ✕</button>
+          </div>
+        </article>
+
+        <form action="/cart" method="GET" class="cart-item" style="justify-content: space-between;">
+          <div class="field" style="flex: 1 1 240px;">
+            <label for="coupon-code">Código de descuento</label>
+            <input id="coupon-code" name="coupon" type="text" class="input-control" value="CAMIPINK10" placeholder="Ej: CAMIPINK10">
+          </div>
+          <button type="submit" class="btn btn-secondary">Aplicar cupón</button>
+        </form>
+      </section>
+
+      <aside class="summary-card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="section-title">Resumen de compra</h2>
+
+        <form action="/products" method="GET" class="form-stack" aria-labelledby="summary-heading">
+          <div class="field">
+            <label for="delivery-email">✉ Email donde recibirás tus URLs <span aria-hidden="true">*</span></label>
+            <span id="delivery-hint" class="hint">¿Es un regalo? Podés ingresar el mail de quien recibe.</span>
+            <input
+              id="delivery-email"
+              name="deliveryEmail"
+              type="email"
+              class="input-control"
+              autocomplete="email"
+              spellcheck="false"
+              enterkeyhint="done"
+              required
+              placeholder="camila@ejemplo.com"
+              aria-describedby="delivery-hint"
+              data-error="delivery-email-error"
+            >
+            <div id="delivery-email-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> Ingresá un correo válido (ej: camila@ejemplo.com) para enviarte las URLs.
+            </div>
+          </div>
+
+          <div class="summary-breakdown">
+            <div class="summary-row">
+              <span class="muted">Subtotal (2 películas)</span>
+              <strong>$ 6.700</strong>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Descuento CAMIPINK10 (-10%)</span>
+              <strong style="color: var(--pink-primary);">− $ 670</strong>
+            </div>
+            <div class="summary-row">
+              <span class="muted">Envío digital de URL por email</span>
+              <strong style="color: var(--pink-deep);">GRATIS</strong>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total final</span>
+              <span>$ 6.030 ARS</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Finalizar compra y enviar URLs →</button>
+          <a href="/products" class="btn btn-secondary btn-full">← Seguir explorando películas</a>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+<%- include('../partials/footer') %>

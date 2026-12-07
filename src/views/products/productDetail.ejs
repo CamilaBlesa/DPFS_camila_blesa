@@ -1,0 +1,94 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a> / <a href="/products"><%= movie.category %></a> / <%= movie.name %>
+    </nav>
+
+    <section class="detail-card" aria-labelledby="movie-heading">
+      <div class="detail-poster">
+        <span class="badge badge-primary"><%= movie.badge || '4K ULTRA HD · URL EMAIL' %></span>
+        <% if (movie.image) { %>
+          <img class="poster-img-cover" style="max-block-size: 320px; margin-block: 0.75rem;" src="/images/products/<%= movie.image %>" alt="Afiche de <%= movie.name %>">
+        <% } else { %>
+          <div class="poster-center">
+            <div class="play-circle" aria-hidden="true">▶</div>
+            <span class="poster-label">AFICHE OFICIAL · <%= movie.name.toUpperCase() %></span>
+          </div>
+        <% } %>
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--pink-deep);">★ Incluye link de acceso privado + descarga MP4</span>
+      </div>
+
+      <div class="detail-info">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <span class="badge badge-vibrant">★ ENTREGA INMEDIATA POR MAIL</span>
+          <span class="badge badge-pastel"><%= movie.category %></span>
+        </div>
+
+        <h1 id="movie-heading" class="page-title"><%= movie.name %></h1>
+        <p class="muted" style="margin: 0;">
+          Dirección: <%= movie.director || 'Equipo CamiStar' %> · Año: <%= movie.year || 2026 %> · Duración: <%= movie.duration || '110 min' %> · ★★★★★ <%= movie.rating || '4.8' %>
+        </p>
+
+        <div class="price-box">
+          <div>
+            <div class="price-amount">$ <%= Number(movie.price).toLocaleString('es-AR') %> ARS</div>
+            <small>Pago único · Sin suscripción mensual · URL activa en 60 segundos</small>
+          </div>
+          <span class="badge badge-primary">ENVÍO POR EMAIL</span>
+        </div>
+
+        <form action="/cart" method="GET" class="form-stack">
+          <div class="field">
+            <label>Elegí tu formato de pase digital:</label>
+            <div class="edition-options">
+              <% const editionsList = (movie.editions && movie.editions.length) ? movie.editions : ['4K Ilimitada (URL permanente)']; %>
+              <% editionsList.forEach((ed, idx) => { %>
+                <label class="edition-radio">
+                  <input type="radio" name="edition" value="<%= ed %>" <%= idx === 0 ? 'checked' : '' %>>
+                  <span><%= ed %></span>
+                </label>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="mail-callout">
+            <strong style="color: var(--pink-deep);">✉ ¿Cómo te llega la película?</strong>
+            <p style="margin: 0.35rem 0 0; font-size: 0.875rem;">Al completar tu compra te enviamos un correo automático con tu URL privada cifrada, código de acceso y botón de reproducción directa en TV, notebook o celular.</p>
+          </div>
+
+          <div class="hero-actions">
+            <button type="submit" class="btn btn-primary">Comprar ahora y recibir URL por mail</button>
+            <a class="btn btn-secondary" href="/cart">🛒 Agregar al carrito</a>
+          </div>
+        </form>
+
+        <div>
+          <h2 style="font-size: 1.05rem; margin-block-end: 0.4rem;">Sinopsis</h2>
+          <p style="margin: 0 0 0.5rem; font-size: 0.92rem;"><%= movie.description %></p>
+          <p class="muted" style="margin: 0; font-size: 0.82rem; font-weight: 600;">Audios: Inglés 5.1 / Español Latino · Subtítulos: Español / Inglés · Formato: Streaming URL + MP4</p>
+        </div>
+
+        <div class="admin-actions">
+          <a class="btn btn-secondary" href="/products/<%= movie.id %>/edit">✏️ Editar película</a>
+          <form action="/products/<%= movie.id %>?_method=DELETE" method="POST" data-confirm="¿Segura que querés eliminar esta película del catálogo?" style="display:inline;">
+            <button type="submit" class="btn btn-danger-outline">🗑️ Eliminar película</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-wrap">
+      <div class="section-header">
+        <h2 class="section-title">También te puede gustar</h2>
+      </div>
+      <div class="movie-grid">
+        <% relatedMovies.forEach((rel) => { %>
+          <%- include('../partials/movieCard', { movie: rel }) %>
+        <% }) %>
+      </div>
+    </section>
+  </main>
+
+<%- include('../partials/footer') %>

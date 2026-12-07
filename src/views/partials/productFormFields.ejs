@@ -1,0 +1,132 @@
+<%
+  const current = movie || {};
+  const selectedEditions = Array.isArray(current.editions)
+    ? current.editions
+    : (current.editions ? [current.editions] : ['4K Ilimitada (URL permanente)']);
+  const categories = ['Comedia', 'Romance', 'Musicales', 'Drama', 'Animación', 'Clásicos Rosa'];
+  const allEditions = [
+    'Estándar HD (URL 7 días)',
+    '4K Ilimitada (URL permanente)',
+    'Pack Regalo (URL + Dedicatoria)'
+  ];
+%>
+
+<div class="field">
+  <label for="name">Nombre de la película <span aria-hidden="true">*</span></label>
+  <span id="name-hint" class="hint">Título visible en el catálogo y en el email de entrega.</span>
+  <input
+    id="name"
+    name="name"
+    type="text"
+    class="input-control"
+    required
+    minlength="2"
+    enterkeyhint="next"
+    value="<%= current.name || '' %>"
+    placeholder="Ej: Barbie: Edición Coleccionista"
+    aria-describedby="name-hint"
+    data-error="name-error"
+  >
+  <div id="name-error" class="error-msg">
+    <span role="img" aria-label="Error">❌</span> Ingresá el nombre de la película.
+  </div>
+</div>
+
+<div class="form-grid-2">
+  <div class="field">
+    <label for="category">Categoría / Género <span aria-hidden="true">*</span></label>
+    <select id="category" name="category" class="input-control" required data-error="category-error">
+      <% categories.forEach((cat) => { %>
+        <option value="<%= cat %>" <%= current.category === cat ? 'selected' : '' %>><%= cat %></option>
+      <% }) %>
+    </select>
+    <div id="category-error" class="error-msg">
+      <span role="img" aria-label="Error">❌</span> Elegí una categoría.
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="price">Precio (ARS) <span aria-hidden="true">*</span></label>
+    <input
+      id="price"
+      name="price"
+      type="number"
+      class="input-control"
+      required
+      min="100"
+      step="50"
+      inputmode="numeric"
+      enterkeyhint="next"
+      value="<%= current.price || '' %>"
+      placeholder="3900"
+      data-error="price-error"
+    >
+    <div id="price-error" class="error-msg">
+      <span role="img" aria-label="Error">❌</span> Ingresá un precio válido mayor o igual a $100.
+    </div>
+  </div>
+</div>
+
+<div class="form-grid-2">
+  <div class="field">
+    <label for="director">Dirección</label>
+    <input id="director" name="director" type="text" class="input-control" enterkeyhint="next" value="<%= current.director || '' %>" placeholder="Ej: Greta Gerwig">
+  </div>
+  <div class="field">
+    <label for="year">Año de estreno</label>
+    <input id="year" name="year" type="number" class="input-control" min="1920" max="2030" inputmode="numeric" value="<%= current.year || 2026 %>" placeholder="2026">
+  </div>
+</div>
+
+<div class="form-grid-2">
+  <div class="field">
+    <label for="duration">Duración</label>
+    <input id="duration" name="duration" type="text" class="input-control" value="<%= current.duration || '' %>" placeholder="Ej: 114 min">
+  </div>
+  <div class="field">
+    <label for="badge">Etiqueta destacada</label>
+    <input id="badge" name="badge" type="text" class="input-control" value="<%= current.badge || '4K · URL EMAIL' %>" placeholder="4K · URL EMAIL">
+  </div>
+</div>
+
+<fieldset class="fieldset-pink">
+  <legend>Ediciones / Pases digitales disponibles</legend>
+  <% allEditions.forEach((ed, idx) => { %>
+    <label class="check-label" for="edition-<%= idx %>">
+      <input
+        id="edition-<%= idx %>"
+        name="editions"
+        type="checkbox"
+        value="<%= ed %>"
+        <%= selectedEditions.includes(ed) ? 'checked' : '' %>
+      >
+      <span><%= ed %></span>
+    </label>
+  <% }) %>
+</fieldset>
+
+<div class="field">
+  <label for="description">Descripción / Sinopsis <span aria-hidden="true">*</span></label>
+  <textarea
+    id="description"
+    name="description"
+    class="input-control"
+    required
+    minlength="10"
+    placeholder="Contá de qué trata la película y qué incluye la URL enviada por email..."
+    data-error="description-error"
+  ><%= current.description || '' %></textarea>
+  <div id="description-error" class="error-msg">
+    <span role="img" aria-label="Error">❌</span> Escribí una descripción de al menos 10 caracteres.
+  </div>
+</div>
+
+<div class="field">
+  <label for="image">Afiche / Imagen de portada (JPG, PNG o WEBP)</label>
+  <div class="upload-box">
+    <span class="muted" style="font-size: 0.85rem;">
+      🎬 <%= current.image ? `Imagen actual: ${current.image}` : 'Subí una portada opcional para destacar tu película' %>
+    </span>
+    <input id="image" name="image" type="file" accept="image/png, image/jpeg, image/webp">
+  </div>
+</div>

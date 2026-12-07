@@ -1,0 +1,18 @@
+<article class="movie-card">
+  <a class="movie-poster" href="/products/<%= movie.id %>">
+    <span class="badge badge-primary"><%= movie.badge || '4K · URL EMAIL' %></span>
+    <% if (movie.image) { %>
+      <img class="poster-img-cover" src="/images/products/<%= movie.image %>" alt="Afiche de <%= movie.name %>">
+    <% } else { %>
+      <span class="poster-label">▶ <%= movie.name.toUpperCase() %></span>
+    <% } %>
+    <span class="rating-chip">★ <%= movie.rating || '4.8' %></span>
+  </a>
+  <span class="movie-meta"><%= movie.category %> · <%= movie.year || 2026 %> · <%= movie.duration || '110 min' %></span>
+  <a class="movie-title" href="/products/<%= movie.id %>"><%= movie.name %></a>
+  <p class="movie-desc"><%= movie.shortDesc || movie.description.slice(0, 82) + (movie.description.length > 82 ? '...' : '') %></p>
+  <div class="movie-bottom">
+    <span class="movie-price">$ <%= Number(movie.price).toLocaleString('es-AR') %></span>
+    <a class="btn btn-primary" href="/cart">+ Carrito</a>
+  </div>
+</article>

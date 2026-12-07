@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+  <main class="container auth-center">
+    <section class="login-card" style="inline-size: min(100%, 720px);" aria-labelledby="create-heading">
+      <div class="login-banner">
+        <span class="badge badge-primary">ADMIN · CATÁLOGO CAMISTAR</span>
+        <h1 id="create-heading" class="page-title" style="margin-block: 0.4rem 0.25rem;">Publicar nueva película ★</h1>
+        <p class="muted" style="margin: 0;">Completá los datos del título que se enviará por email con su URL privada.</p>
+      </div>
+
+      <form action="/products" method="POST" enctype="multipart/form-data" class="form-stack" aria-labelledby="create-heading">
+        <%- include('../partials/productFormFields', { movie: null }) %>
+
+        <div class="hero-actions" style="margin-block-start: 0.5rem;">
+          <button type="submit" class="btn btn-primary">Guardar película en CamiStar ★</button>
+          <a class="btn btn-secondary" href="/products">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+<%- include('../partials/footer') %>
