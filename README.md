@@ -73,6 +73,15 @@ Me apasiona combinar el desarrollo backend y frontend (Node.js, Express, MySQL/S
 - **Middlewares:** `guestMiddleware`, `authMiddleware` y `userLoggedMiddleware`
 - **Cuenta demo:** `camila@camistar.com.ar` / `Camistar123`
 
+## 🗄️ Base de Datos MySQL + Sequelize (Sprint 6)
+
+- **Diagrama DER:** [`database/DER_CamiStar.pdf`](./database/DER_CamiStar.pdf) (6 tablas: `roles`, `users`, `categories`, `movies`, `editions`, `movie_editions`)
+- **Scripts SQL:** [`database/structure.sql`](./database/structure.sql) y [`database/data.sql`](./database/data.sql)
+- **Modelos Sequelize:** `database/models/` (`Role`, `User`, `Category`, `Movie`, `Edition`) y [`database/config/config.js`](./database/config/config.js)
+- **Inicialización rápida con MySQL 8.0 activo:**
+  1. Copiá `.env.example` a `.env` y colocá tu contraseña de MySQL (`DB_PASS`).
+  2. Ejecutá `npm run db:init` (o importá `structure.sql` + `data.sql` desde MySQL Workbench).
+
 ### ▶️ Cómo correr el proyecto localmente
 ```bash
 npm install

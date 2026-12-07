@@ -1,3 +1,4 @@
+require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const methodOverride = require('method-override');
@@ -40,6 +41,15 @@ app.use('/users', usersRoutes);
 app.use((req, res) => {
   res.status(404).render('products/notFound', {
     pageTitle: 'Página no encontrada — CamiStar ★',
+    activePage: '',
+  });
+});
+
+// Error handler (ej. si MySQL está detenido o falta configurar .env)
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('products/notFound', {
+    pageTitle: 'Error de servidor — CamiStar ★',
     activePage: '',
   });
 });

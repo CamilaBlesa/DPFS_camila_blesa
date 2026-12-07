@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
-const User = require('../models/User');
+const db = require('../../database/models');
+const { toSafeUser } = require('../services/catalogService');
 
 const usersController = {
   // GET /users/login
@@ -14,45 +15,53 @@ const usersController = {
   },
 
   // POST /users/login
-  processLogin(req, res) {
-    const email = (req.body.email || '').trim().toLowerCase();
-    const password = req.body.password || '';
-    const userToLogin = User.findByField('email', email);
+  async processLogin(req, res, next) {
+    try {
+      const email = (req.body.email || '').trim().toLowerCase();
+      const password = req.body.password || '';
 
-    if (!userToLogin) {
-      return res.status(400).render('users/login', {
-        pageTitle: 'Iniciar sesión — CamiStar ★',
-        activePage: 'login',
-        errors: { email: 'No encontramos una cuenta con ese correo.' },
-        oldData: { email },
-        registeredOk: false,
+      const userToLogin = await db.User.findOne({
+        where: { email },
+        include: ['role'],
       });
+
+      if (!userToLogin) {
+        return res.status(400).render('users/login', {
+          pageTitle: 'Iniciar sesión — CamiStar ★',
+          activePage: 'login',
+          errors: { email: 'No encontramos una cuenta con ese correo.' },
+          oldData: { email },
+          registeredOk: false,
+        });
+      }
+
+      const isPasswordValid = userToLogin.password
+        ? bcrypt.compareSync(password, userToLogin.password)
+        : false;
+
+      if (!isPasswordValid) {
+        return res.status(400).render('users/login', {
+          pageTitle: 'Iniciar sesión — CamiStar ★',
+          activePage: 'login',
+          errors: { password: 'Las credenciales no coinciden. Revisá tu contraseña.' },
+          oldData: { email },
+          registeredOk: false,
+        });
+      }
+
+      req.session.userLogged = toSafeUser(userToLogin);
+
+      if (req.body.remember) {
+        res.cookie('userEmail', userToLogin.email, {
+          maxAge: 1000 * 60 * 60 * 24 * 7,
+          httpOnly: true,
+        });
+      }
+
+      return res.redirect('/users/profile');
+    } catch (error) {
+      return next(error);
     }
-
-    const isPasswordValid = userToLogin.password
-      ? bcrypt.compareSync(password, userToLogin.password)
-      : false;
-
-    if (!isPasswordValid) {
-      return res.status(400).render('users/login', {
-        pageTitle: 'Iniciar sesión — CamiStar ★',
-        activePage: 'login',
-        errors: { password: 'Las credenciales no coinciden. Revisá tu contraseña.' },
-        oldData: { email },
-        registeredOk: false,
-      });
-    }
-
-    req.session.userLogged = User.toSafeUser(userToLogin);
-
-    if (req.body.remember) {
-      res.cookie('userEmail', userToLogin.email, {
-        maxAge: 1000 * 60 * 60 * 24 * 7, // 7 días
-        httpOnly: true,
-      });
-    }
-
-    return res.redirect('/users/profile');
   },
 
   // GET /users/register
@@ -66,50 +75,58 @@ const usersController = {
   },
 
   // POST /users/register
-  processRegister(req, res) {
-    const firstName = (req.body.firstName || '').trim();
-    const lastName = (req.body.lastName || '').trim();
-    const email = (req.body.email || '').trim().toLowerCase();
-    const password = req.body.password || '';
+  async processRegister(req, res, next) {
+    try {
+      const firstName = (req.body.firstName || '').trim();
+      const lastName = (req.body.lastName || '').trim();
+      const email = (req.body.email || '').trim().toLowerCase();
+      const password = req.body.password || '';
 
-    const errors = {};
-    if (!firstName) errors.firstName = 'Ingresá tu nombre.';
-    if (!lastName) errors.lastName = 'Ingresá tu apellido.';
-    if (!email) errors.email = 'Ingresá un correo válido.';
-    if (!password || password.length < 8) {
-      errors.password = 'La contraseña debe tener al menos 8 caracteres.';
-    }
+      const errors = {};
+      if (!firstName) errors.firstName = 'Ingresá tu nombre.';
+      if (!lastName) errors.lastName = 'Ingresá tu apellido.';
+      if (!email) errors.email = 'Ingresá un correo válido.';
+      if (!password || password.length < 8) {
+        errors.password = 'La contraseña debe tener al menos 8 caracteres.';
+      }
 
-    if (email && User.findByField('email', email)) {
-      errors.email = 'Ya existe una cuenta registrada con este email.';
-    }
+      if (email) {
+        const existing = await db.User.findOne({ where: { email } });
+        if (existing) errors.email = 'Ya existe una cuenta registrada con este email.';
+      }
 
-    if (Object.keys(errors).length > 0) {
-      return res.status(400).render('users/register', {
-        pageTitle: 'Crear cuenta — CamiStar ★',
-        activePage: 'register',
-        errors,
-        oldData: { firstName, lastName, email },
+      if (Object.keys(errors).length > 0) {
+        return res.status(400).render('users/register', {
+          pageTitle: 'Crear cuenta — CamiStar ★',
+          activePage: 'register',
+          errors,
+          oldData: { firstName, lastName, email },
+        });
+      }
+
+      const [customerRole] = await db.Role.findOrCreate({ where: { name: 'customer' } });
+
+      const createdUser = await db.User.create({
+        firstName,
+        lastName,
+        email,
+        password: bcrypt.hashSync(password, 10),
+        avatar: req.file ? req.file.filename : 'default-avatar.svg',
+        roleId: customerRole.id,
       });
+
+      const reloaded = await db.User.findByPk(createdUser.id, { include: ['role'] });
+      req.session.userLogged = toSafeUser(reloaded);
+      return res.redirect('/users/profile');
+    } catch (error) {
+      return next(error);
     }
-
-    const createdUser = User.create({
-      firstName,
-      lastName,
-      email,
-      password: bcrypt.hashSync(password, 10),
-      avatar: req.file ? req.file.filename : 'default-avatar.svg',
-      role: 'customer',
-    });
-
-    req.session.userLogged = User.toSafeUser(createdUser);
-    return res.redirect('/users/profile');
   },
 
   // GET /users/profile
   profile(req, res) {
     res.render('users/profile', {
-      pageTitle: `Mi perfil — CamiStar ★`,
+      pageTitle: 'Mi perfil — CamiStar ★',
       activePage: 'profile',
       user: req.session.userLogged,
     });

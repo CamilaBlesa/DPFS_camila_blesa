@@ -1,0 +1,116 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj
+6 0 obj << /Length 6113 >> stream
+1.000 0.961 0.973 rg 0 0 842 595 re f
+0.914 0.118 0.388 RG 2.5 w 32 522 m 810 522 l S
+BT /F2 18 Tf 0.678 0.078 0.341 rg 32 548 Td (Diagrama Entidad-Relacion \(DER\) - CamiStar \(camistar_db\)) Tj ET
+BT /F1 10 Tf 0.431 0.271 0.345 rg 32 531 Td (Desafio Profesional Full Stack - Digital House - MySQL 8.0 + Sequelize ORM - Camila Blesa) Tj ET
+0.914 0.118 0.388 rg 690 536 120 22 re f
+BT /F2 9.5 Tf 1 1 1 rg 703 544 Td (6 Tablas | 1:N & N:M) Tj ET
+0.914 0.118 0.388 RG 2 w 202 455 m 250 455 l S
+BT /F2 10 Tf 0.678 0.078 0.341 rg 208 462 Td (1) Tj ET
+BT /F2 10 Tf 0.678 0.078 0.341 rg 236 462 Td (N) Tj ET
+0.914 0.118 0.388 RG 2 w 202 250 m 250 250 l S
+BT /F2 10 Tf 0.678 0.078 0.341 rg 208 257 Td (1) Tj ET
+BT /F2 10 Tf 0.678 0.078 0.341 rg 236 257 Td (N) Tj ET
+0.914 0.118 0.388 RG 2 w 500 240 m 545 240 l S
+BT /F2 10 Tf 0.678 0.078 0.341 rg 506 247 Td (1) Tj ET
+BT /F2 10 Tf 0.678 0.078 0.341 rg 531 247 Td (N) Tj ET
+0.914 0.118 0.388 RG 2 w 767 240 m 790 240 l 790 417 l S
+BT /F2 10 Tf 0.678 0.078 0.341 rg 771 247 Td (N) Tj ET
+BT /F2 10 Tf 0.678 0.078 0.341 rg 796 399 Td (1) Tj ET
+1.000 1.000 1.000 rg 0.961 0.722 0.808 RG 1.5 w 32 432 170 68 re B
+0.678 0.078 0.341 rg 32 474 170 26 re f
+BT /F2 11 Tf 1 1 1 rg 42 483 Td (roles) Tj ET
+BT /F2 9 Tf 0.914 0.118 0.388 rg 42 460 Td (PK  id) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 110 460 Td (INT UNSIGNED) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 42 443 Td (    name) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 110 443 Td (VARCHAR\(30\) UQ) Tj ET
+1.000 1.000 1.000 rg 0.961 0.722 0.808 RG 1.5 w 250 335 225 170 re B
+0.914 0.118 0.388 rg 250 479 225 26 re f
+BT /F2 11 Tf 1 1 1 rg 260 488 Td (users) Tj ET
+BT /F2 9 Tf 0.914 0.118 0.388 rg 260 465 Td (PK  id) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 383 465 Td (INT UNSIGNED) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 448 Td (    first_name) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 383 448 Td (VARCHAR\(80\)) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 431 Td (    last_name) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 383 431 Td (VARCHAR\(80\)) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 414 Td (    email) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 383 414 Td (VARCHAR\(150\) UQ) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 397 Td (    password) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 383 397 Td (VARCHAR\(255\)) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 380 Td (    avatar) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 383 380 Td (VARCHAR\(255\)) Tj ET
+BT /F2 9 Tf 0.678 0.078 0.341 rg 260 363 Td (FK  role_id -> roles.id) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 383 363 Td (INT UNSIGNED) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 346 Td (    created_at / updated_at) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 383 346 Td (TIMESTAMP) Tj ET
+1.000 1.000 1.000 rg 0.961 0.722 0.808 RG 1.5 w 32 215 170 85 re B
+0.678 0.078 0.341 rg 32 274 170 26 re f
+BT /F2 11 Tf 1 1 1 rg 42 283 Td (categories) Tj ET
+BT /F2 9 Tf 0.914 0.118 0.388 rg 42 260 Td (PK  id) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 110 260 Td (INT UNSIGNED) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 42 243 Td (    name) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 110 243 Td (VARCHAR\(60\) UQ) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 42 226 Td (    slug) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 110 226 Td (VARCHAR\(60\) UQ) Tj ET
+1.000 1.000 1.000 rg 0.961 0.722 0.808 RG 1.5 w 250 116 250 204 re B
+0.914 0.118 0.388 rg 250 294 250 26 re f
+BT /F2 11 Tf 1 1 1 rg 260 303 Td (movies) Tj ET
+BT /F2 9 Tf 0.914 0.118 0.388 rg 260 280 Td (PK  id) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 280 Td (INT UNSIGNED) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 263 Td (    name) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 263 Td (VARCHAR\(150\)) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 246 Td (    description) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 246 Td (TEXT) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 229 Td (    short_desc) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 229 Td (VARCHAR\(200\)) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 212 Td (    image) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 212 Td (VARCHAR\(255\)) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 195 Td (    price) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 195 Td (DECIMAL\(10,2\)) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 178 Td (    director / year / dur.) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 178 Td (META) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 161 Td (    rating / badge / featured) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 161 Td (META / BOOL) Tj ET
+BT /F2 9 Tf 0.678 0.078 0.341 rg 260 144 Td (FK  category_id -> categories) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 144 Td (INT UNSIGNED) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 260 127 Td (    created_at / updated_at) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 408 127 Td (TIMESTAMP) Tj ET
+1.000 1.000 1.000 rg 0.961 0.722 0.808 RG 1.5 w 635 417 175 68 re B
+0.678 0.078 0.341 rg 635 459 175 26 re f
+BT /F2 11 Tf 1 1 1 rg 645 468 Td (editions) Tj ET
+BT /F2 9 Tf 0.914 0.118 0.388 rg 645 445 Td (PK  id) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 718 445 Td (INT UNSIGNED) Tj ET
+BT /F1 9 Tf 0.169 0.078 0.125 rg 645 428 Td (    name) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 718 428 Td (VARCHAR\(100\) UQ) Tj ET
+1.000 1.000 1.000 rg 0.961 0.722 0.808 RG 1.5 w 545 205 222 85 re B
+1.000 0.302 0.553 rg 545 264 222 26 re f
+BT /F2 11 Tf 1 1 1 rg 555 273 Td (movie_editions) Tj ET
+BT /F2 9 Tf 0.914 0.118 0.388 rg 555 250 Td (PK  id) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 675 250 Td (INT UNSIGNED) Tj ET
+BT /F2 9 Tf 0.678 0.078 0.341 rg 555 233 Td (FK  movie_id -> movies) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 675 233 Td (INT UNSIGNED) Tj ET
+BT /F2 9 Tf 0.678 0.078 0.341 rg 555 216 Td (FK  edition_id -> editions) Tj ET
+BT /F1 8.5 Tf 0.431 0.271 0.345 rg 675 216 Td (INT UNSIGNED) Tj ET
+1.000 0.914 0.945 rg 0.961 0.722 0.808 RG 1 w 32 24 778 38 re B
+BT /F2 9.5 Tf 0.678 0.078 0.341 rg 44 46 Td (Relaciones 1:N: roles -> users  |  categories -> movies) Tj ET
+BT /F2 9.5 Tf 0.678 0.078 0.341 rg 44 32 Td (Relacion N:M: movies <-> editions \(tabla intermedia movie_editions\)  |  Motor: MySQL 8.0 InnoDB) Tj ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+6615
+%%EOF
