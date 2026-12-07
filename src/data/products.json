@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "name": "Barbie: Edición Coleccionista",
+    "description": "Vivir en Barbieland significa ser perfecto en un lugar perfecto... hasta que una crisis existencial lleva a Barbie y Ken a explorar el mundo real en una aventura llena de humor, música y color rosa.",
+    "shortDesc": "Link privado 4K + subtítulos enviados al instante.",
+    "image": "",
+    "category": "Comedia",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "4K Ilimitada (URL permanente)",
+      "Pack Regalo (URL + Dedicatoria)"
+    ],
+    "price": 3900,
+    "director": "Greta Gerwig",
+    "year": 2023,
+    "duration": "114 min",
+    "rating": "4.9",
+    "badge": "4K · URL EMAIL",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "La La Land (Remaster)",
+    "description": "Mia, una aspirante a actriz, y Sebastian, un músico de jazz apasionado, luchan por alcanzar sus sueños en Los Ángeles mientras viven un romance inolvidable lleno de música y color.",
+    "shortDesc": "Incluye audio original 5.1 y acceso permanente.",
+    "image": "",
+    "category": "Musicales",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "4K Ilimitada (URL permanente)"
+    ],
+    "price": 2800,
+    "director": "Damien Chazelle",
+    "year": 2016,
+    "duration": "128 min",
+    "rating": "4.9",
+    "badge": "HD · MÁS VENDIDA",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "name": "Mean Girls: Pink Classics",
+    "description": "Cady Heron se muda a un nuevo instituto y descubre las reglas no escritas de Las Plásticas en esta comedia icónica llena de frases memorables y miércoles de rosa.",
+    "shortDesc": "Versión restaurada lista para reproducir desde tu mail.",
+    "image": "",
+    "category": "Comedia",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "4K Ilimitada (URL permanente)",
+      "Pack Regalo (URL + Dedicatoria)"
+    ],
+    "price": 2500,
+    "director": "Mark Waters",
+    "year": 2004,
+    "duration": "97 min",
+    "rating": "4.8",
+    "badge": "4K · ESTRENO",
+    "featured": true
+  },
+  {
+    "id": 4,
+    "name": "Legalmente Rubia",
+    "description": "Elle Woods decide ingresar a la facultad de Derecho de Harvard para demostrar su talento y demostrarle al mundo que el estilo y la inteligencia siempre van de la mano.",
+    "shortDesc": "Pase digital ilimitado + link regalable para amigas.",
+    "image": "",
+    "category": "Comedia",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "4K Ilimitada (URL permanente)"
+    ],
+    "price": 2400,
+    "director": "Robert Luketic",
+    "year": 2001,
+    "duration": "96 min",
+    "rating": "4.8",
+    "badge": "4K · PACK",
+    "featured": true
+  },
+  {
+    "id": 5,
+    "name": "Orgullo y Prejuicio",
+    "description": "Elizabeth Bennet y el señor Darcy protagonizan una historia de encuentros, malentendidos y romance en la campiña inglesa con fotografía luminosa.",
+    "shortDesc": "Edición especial con enlace directo al reproductor.",
+    "image": "",
+    "category": "Romance",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "4K Ilimitada (URL permanente)"
+    ],
+    "price": 2600,
+    "director": "Joe Wright",
+    "year": 2005,
+    "duration": "129 min",
+    "rating": "4.9",
+    "badge": "4K · ROMANCE",
+    "featured": false
+  },
+  {
+    "id": 6,
+    "name": "Ni Idea (Clueless)",
+    "description": "Cher Horowitz es la reina fashionista de Beverly Hills y disfruta haciendo de celestina entre sus amigos mientras descubre qué quiere realmente para su vida.",
+    "shortDesc": "Clásico noventoso con audio latino y original.",
+    "image": "",
+    "category": "Clásicos Rosa",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "Pack Regalo (URL + Dedicatoria)"
+    ],
+    "price": 2200,
+    "director": "Amy Heckerling",
+    "year": 1995,
+    "duration": "97 min",
+    "rating": "4.7",
+    "badge": "HD · CULT",
+    "featured": false
+  },
+  {
+    "id": 7,
+    "name": "Your Name (Kimi no Na wa)",
+    "description": "Dos jóvenes desconocidos comienzan a intercambiar sus cuerpos de manera misteriosa y forjan un vínculo que trasciende el tiempo y la distancia.",
+    "shortDesc": "Calidad cristalina 4K enviada directo a tu casilla.",
+    "image": "",
+    "category": "Animación",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "4K Ilimitada (URL permanente)"
+    ],
+    "price": 3200,
+    "director": "Makoto Shinkai",
+    "year": 2016,
+    "duration": "106 min",
+    "rating": "5.0",
+    "badge": "4K · ANIME",
+    "featured": false
+  },
+  {
+    "id": 8,
+    "name": "Mujercitas (Little Women)",
+    "description": "Las cuatro hermanas March persiguen sus sueños artísticos, familiares y personales con una puesta visual cálida dirigida por Greta Gerwig.",
+    "shortDesc": "Dirigida por Greta Gerwig · Acceso sin vencimiento.",
+    "image": "",
+    "category": "Drama",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "4K Ilimitada (URL permanente)"
+    ],
+    "price": 3100,
+    "director": "Greta Gerwig",
+    "year": 2019,
+    "duration": "135 min",
+    "rating": "4.8",
+    "badge": "4K · DRAMA",
+    "featured": false
+  }
+]

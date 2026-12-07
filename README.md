@@ -57,14 +57,20 @@ Me apasiona combinar el desarrollo backend y frontend (Node.js, Express, MySQL/S
 - **Trello (CamiStar ★ — Sprints 1 a 8):** https://trello.com/b/3krQIfNu/camistar-%E2%98%85-desaf%C3%ADo-full-stack-camila-blesa
 - **Retrospectiva (Estrella de Mar):** [`retro.md`](./retro.md)
 
-## 🖥️ Vistas estáticas HTML + CSS (Sprint 2)
+## 🖥️ Arquitectura Express + EJS + CRUD JSON (Sprints 3 y 4)
 
-- [`Views/index.html`](./Views/index.html) — Home / Catálogo de películas
-- [`Views/productDetail.html`](./Views/productDetail.html) — Detalle de película y pases digitales
-- [`Views/productCart.html`](./Views/productCart.html) — Carrito de compras y confirmación de email destino
-- [`Views/register.html`](./Views/register.html) — Registro de cuenta
-- [`Views/login.html`](./Views/login.html) — Inicio de sesión
-- [`styles/camistar.css`](./styles/camistar.css) — Hoja de estilos principal (paleta rosa responsive)
+- **Servidor y configuración:** [`app.js`](./app.js) y [`package.json`](./package.json)
+- **Datos iniciales (JSON):** [`src/data/products.json`](./src/data/products.json) y [`src/data/users.json`](./src/data/users.json)
+- **Vistas y parciales EJS:** `src/views/partials/` (`head`, `header`, `footer`, `movieCard`, `productFormFields`), `src/views/products/` (`index`, `products`, `productDetail`, `productCart`, `productCreate`, `productEdit`, `notFound`) y `src/views/users/` (`login`, `register`)
+- **Estilos y UI:** [`public/css/camistar.css`](./public/css/camistar.css) y [`public/js/ui.js`](./public/js/ui.js)
+- **7 rutas RESTful de películas (`/products`):** `GET /products`, `GET /products/create`, `GET /products/:id`, `POST /products`, `GET /products/:id/edit`, `PUT /products/:id`, `DELETE /products/:id`
+
+### ▶️ Cómo correr el proyecto localmente
+```bash
+npm install
+npm start
+```
+Luego abrí en tu navegador: `http://localhost:3000` (modo desarrollo con recarga automática: `npm run dev`).
 
 ---
 

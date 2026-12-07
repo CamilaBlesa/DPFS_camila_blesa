@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "firstName": "Camila",
+    "lastName": "Blesa",
+    "email": "camila@camistar.com.ar",
+    "password": "",
+    "avatar": "default-avatar.png",
+    "role": "admin"
+  }
+]
