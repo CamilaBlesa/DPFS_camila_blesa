@@ -54,7 +54,17 @@ Me apasiona combinar el desarrollo backend y frontend (Node.js, Express, MySQL/S
 
 ## 📋 Tablero de trabajo (Sprint 2)
 
-- *Tablero Trello / GitHub Projects:* *(se agregará el enlace en Sprint 2)*
+- **Trello (CamiStar ★ — Sprints 1 a 8):** https://trello.com/b/3krQIfNu/camistar-%E2%98%85-desaf%C3%ADo-full-stack-camila-blesa
+- **Retrospectiva (Estrella de Mar):** [`retro.md`](./retro.md)
+
+## 🖥️ Vistas estáticas HTML + CSS (Sprint 2)
+
+- [`Views/index.html`](./Views/index.html) — Home / Catálogo de películas
+- [`Views/productDetail.html`](./Views/productDetail.html) — Detalle de película y pases digitales
+- [`Views/productCart.html`](./Views/productCart.html) — Carrito de compras y confirmación de email destino
+- [`Views/register.html`](./Views/register.html) — Registro de cuenta
+- [`Views/login.html`](./Views/login.html) — Inicio de sesión
+- [`styles/camistar.css`](./styles/camistar.css) — Hoja de estilos principal (paleta rosa responsive)
 
 ---
 
