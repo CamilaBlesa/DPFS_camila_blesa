@@ -65,6 +65,14 @@ Me apasiona combinar el desarrollo backend y frontend (Node.js, Express, MySQL/S
 - **Estilos y UI:** [`public/css/camistar.css`](./public/css/camistar.css) y [`public/js/ui.js`](./public/js/ui.js)
 - **7 rutas RESTful de películas (`/products`):** `GET /products`, `GET /products/create`, `GET /products/:id`, `POST /products`, `GET /products/:id/edit`, `PUT /products/:id`, `DELETE /products/:id`
 
+## 🔐 Autenticación y Usuarios (Sprint 5)
+
+- **Rutas (`/users`):** `GET/POST /users/register`, `GET/POST /users/login`, `GET /users/profile`, `POST /users/logout`
+- **Seguridad y sesión:** contraseñas encriptadas con `bcryptjs`, sesiones con `express-session` y cookie *Recordame* (`cookie-parser`, 7 días)
+- **Subida de avatares:** `multer` en [`public/images/users/`](./public/images/users/)
+- **Middlewares:** `guestMiddleware`, `authMiddleware` y `userLoggedMiddleware`
+- **Cuenta demo:** `camila@camistar.com.ar` / `Camistar123`
+
 ### ▶️ Cómo correr el proyecto localmente
 ```bash
 npm install

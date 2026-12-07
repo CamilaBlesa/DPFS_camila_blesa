@@ -1,7 +1,10 @@
 const path = require('path');
 const express = require('express');
 const methodOverride = require('method-override');
+const session = require('express-session');
+const cookieParser = require('cookie-parser');
 
+const userLoggedMiddleware = require('./src/middlewares/userLoggedMiddleware');
 const mainRoutes = require('./src/routes/main');
 const productsRoutes = require('./src/routes/products');
 const usersRoutes = require('./src/routes/users');
@@ -18,6 +21,15 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(methodOverride('_method'));
+app.use(cookieParser());
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || 'camistar-pink-secret-2026',
+    resave: false,
+    saveUninitialized: false,
+  })
+);
+app.use(userLoggedMiddleware);
 
 // Routes
 app.use('/', mainRoutes);

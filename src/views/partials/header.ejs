@@ -27,8 +27,24 @@
           <li><a href="/" <% if (activePage === 'home') { %>aria-current="page"<% } %>>Inicio</a></li>
           <li><a href="/products" <% if (activePage === 'products') { %>aria-current="page"<% } %>>Catálogo</a></li>
           <li><a href="/products/create" <% if (activePage === 'create') { %>aria-current="page"<% } %>>+ Publicar</a></li>
-          <li><a href="/users/login" <% if (activePage === 'login') { %>aria-current="page"<% } %>>Ingresar</a></li>
-          <li><a class="nav-register" href="/users/register" <% if (activePage === 'register') { %>aria-current="page"<% } %>>Crear cuenta</a></li>
+
+          <% if (typeof isLogged !== 'undefined' && isLogged && userLogged) { %>
+            <li>
+              <a class="nav-user-pill" href="/users/profile" <% if (activePage === 'profile') { %>aria-current="page"<% } %>>
+                <img class="nav-avatar" src="/images/users/<%= userLogged.avatar || 'default-avatar.svg' %>" alt="">
+                <span>Hola, <%= userLogged.firstName %></span>
+              </a>
+            </li>
+            <li>
+              <form action="/users/logout" method="POST" style="display:inline;">
+                <button type="submit" class="nav-logout-btn">Salir</button>
+              </form>
+            </li>
+          <% } else { %>
+            <li><a href="/users/login" <% if (activePage === 'login') { %>aria-current="page"<% } %>>Ingresar</a></li>
+            <li><a class="nav-register" href="/users/register" <% if (activePage === 'register') { %>aria-current="page"<% } %>>Crear cuenta</a></li>
+          <% } %>
+
           <li><a class="nav-cart" href="/cart" <% if (activePage === 'cart') { %>aria-current="page"<% } %>>🛒 Carrito (2)</a></li>
         </ul>
       </nav>

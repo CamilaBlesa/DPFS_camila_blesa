@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+  <main class="container auth-center">
+    <section class="profile-card" aria-labelledby="profile-heading">
+      <div class="profile-header">
+        <img
+          class="profile-avatar"
+          src="/images/users/<%= user.avatar || 'default-avatar.svg' %>"
+          alt="Avatar de <%= user.firstName %> <%= user.lastName %>"
+        >
+        <div>
+          <span class="badge badge-primary">★ MIEMBRO CLUB CAMISTAR</span>
+          <h1 id="profile-heading" class="page-title" style="margin-block: 0.4rem 0.2rem;">
+            ¡Hola, <%= user.firstName %> <%= user.lastName %>!
+          </h1>
+          <p class="muted" style="margin: 0;">✉ Tus URLs de películas se envían a: <strong><%= user.email %></strong></p>
+        </div>
+      </div>
+
+      <div class="summary-breakdown">
+        <div class="summary-row">
+          <span class="muted">Rol de cuenta</span>
+          <strong><%= user.role === 'admin' ? 'Administradora ★' : 'Cinéfila VIP' %></strong>
+        </div>
+        <div class="summary-row">
+          <span class="muted">Estado de sesión</span>
+          <strong style="color: var(--pink-deep);">Activa y segura</strong>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/products">Explorar películas →</a>
+        <a class="btn btn-secondary" href="/products/create">+ Publicar película</a>
+        <form action="/users/logout" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-danger-outline">Cerrar sesión</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+<%- include('../partials/footer') %>

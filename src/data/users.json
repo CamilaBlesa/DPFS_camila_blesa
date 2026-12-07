@@ -4,8 +4,8 @@
     "firstName": "Camila",
     "lastName": "Blesa",
     "email": "camila@camistar.com.ar",
-    "password": "",
-    "avatar": "default-avatar.png",
+    "password": "$2b$10$fKZEn.bQ8yEOlouw6/z7B.mWNZ2YaYsynXJIRPntKtm5PfYHHT4qS",
+    "avatar": "default-avatar.svg",
     "role": "admin"
   }
 ]
