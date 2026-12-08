@@ -1,4 +1,4 @@
-/* Progressive enhancement: responsive popover navbar + deferred form ARIA validation */
+/* Progressive enhancement UI helpers: responsive popover navbar, password unmask & delete confirm */
 
 if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
@@ -61,76 +61,6 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
       btn.setAttribute("aria-pressed", String(show));
     });
   });
-
-  // Sync aria-invalid & error aria-describedby only after user interaction
-  const linkError = (el, shown) => {
-    const errorId = el.dataset.error;
-    if (!errorId) return;
-    const ids = (el.getAttribute("aria-describedby") || "")
-      .split(/\s+/)
-      .filter((id) => id && id !== errorId);
-    if (shown) ids.push(errorId);
-    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
-    else el.removeAttribute("aria-describedby");
-  };
-
-  const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
-  const dirtyState = new WeakMap();
-
-  const syncControl = (el) => {
-    if (!el.matches?.("input, select, textarea")) return;
-    let invalid = false;
-
-    if (supportsUserInvalid) {
-      invalid = el.matches(":user-invalid");
-    } else {
-      const state = dirtyState.get(el);
-      if (state?.hasInteracted && state?.hasBlurred) {
-        invalid = !el.validity.valid;
-        el.classList.toggle("user-invalid-fallback", invalid);
-        el.classList.toggle("user-valid-fallback", !invalid);
-      }
-    }
-
-    el.setAttribute("aria-invalid", invalid ? "true" : "false");
-    linkError(el, invalid);
-  };
-
-  document.querySelectorAll("input, select, textarea").forEach((el) => {
-    el.setAttribute("aria-invalid", "false");
-  });
-
-  document.addEventListener(
-    "blur",
-    (e) => {
-      const el = e.target;
-      if (!el.matches?.("input, select, textarea")) return;
-      const st = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
-      st.hasBlurred = true;
-      dirtyState.set(el, st);
-      syncControl(el);
-    },
-    true
-  );
-
-  document.addEventListener("input", (e) => {
-    const el = e.target;
-    if (!el.matches?.("input, select, textarea")) return;
-    const st = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
-    st.hasInteracted = true;
-    dirtyState.set(el, st);
-    syncControl(el);
-  });
-
-  document.addEventListener(
-    "invalid",
-    (e) => {
-      const el = e.target;
-      dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
-      syncControl(el);
-    },
-    true
-  );
 
   // Confirmacion accesible para formularios destructivos (sin onclick inline)
   document.addEventListener("submit", (e) => {

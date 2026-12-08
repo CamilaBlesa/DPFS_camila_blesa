@@ -1,5 +1,6 @@
 <%
   const current = movie || {};
+  const errs = typeof errors !== 'undefined' && errors ? errors : {};
   const selectedEditions = Array.isArray(current.editions)
     ? current.editions
     : (current.editions ? [current.editions] : ['4K Ilimitada (URL permanente)']);
@@ -11,24 +12,32 @@
   ];
 %>
 
+<% if (Object.keys(errs).length > 0) { %>
+  <div class="alert-error" role="alert">
+    <span role="img" aria-label="Error">❌</span>
+    Revisá los campos marcados antes de guardar la película.
+  </div>
+<% } %>
+
 <div class="field">
   <label for="name">Nombre de la película <span aria-hidden="true">*</span></label>
-  <span id="name-hint" class="hint">Título visible en el catálogo y en el email de entrega.</span>
+  <span id="name-hint" class="hint">Mínimo 5 caracteres. Título visible en el catálogo y email.</span>
   <input
     id="name"
     name="name"
     type="text"
-    class="input-control"
+    class="input-control <%= errs.name ? 'user-invalid-fallback' : '' %>"
     required
-    minlength="2"
+    minlength="5"
     enterkeyhint="next"
     value="<%= current.name || '' %>"
     placeholder="Ej: Barbie: Edición Coleccionista"
     aria-describedby="name-hint"
+    aria-invalid="<%= errs.name ? 'true' : 'false' %>"
     data-error="name-error"
   >
-  <div id="name-error" class="error-msg">
-    <span role="img" aria-label="Error">❌</span> Ingresá el nombre de la película.
+  <div id="name-error" class="error-msg <%= errs.name ? 'is-visible' : '' %>" style="<%= errs.name ? 'display:block;' : '' %>">
+    <span role="img" aria-label="Error">❌</span> <%= errs.name?.msg || 'El nombre debe tener al menos 5 caracteres.' %>
   </div>
 </div>
 
@@ -40,8 +49,8 @@
         <option value="<%= cat %>" <%= current.category === cat ? 'selected' : '' %>><%= cat %></option>
       <% }) %>
     </select>
-    <div id="category-error" class="error-msg">
-      <span role="img" aria-label="Error">❌</span> Elegí una categoría.
+    <div id="category-error" class="error-msg <%= errs.category ? 'is-visible' : '' %>" style="<%= errs.category ? 'display:block;' : '' %>">
+      <span role="img" aria-label="Error">❌</span> <%= errs.category?.msg || 'Elegí una categoría.' %>
     </div>
   </div>
 
@@ -51,7 +60,7 @@
       id="price"
       name="price"
       type="number"
-      class="input-control"
+      class="input-control <%= errs.price ? 'user-invalid-fallback' : '' %>"
       required
       min="100"
       step="50"
@@ -59,10 +68,11 @@
       enterkeyhint="next"
       value="<%= current.price || '' %>"
       placeholder="3900"
+      aria-invalid="<%= errs.price ? 'true' : 'false' %>"
       data-error="price-error"
     >
-    <div id="price-error" class="error-msg">
-      <span role="img" aria-label="Error">❌</span> Ingresá un precio válido mayor o igual a $100.
+    <div id="price-error" class="error-msg <%= errs.price ? 'is-visible' : '' %>" style="<%= errs.price ? 'display:block;' : '' %>">
+      <span role="img" aria-label="Error">❌</span> <%= errs.price?.msg || 'Ingresá un precio válido mayor o igual a $100.' %>
     </div>
   </div>
 </div>
@@ -107,26 +117,32 @@
 
 <div class="field">
   <label for="description">Descripción / Sinopsis <span aria-hidden="true">*</span></label>
+  <span id="description-hint" class="hint">Mínimo 20 caracteres contando de qué trata y qué incluye la URL.</span>
   <textarea
     id="description"
     name="description"
-    class="input-control"
+    class="input-control <%= errs.description ? 'user-invalid-fallback' : '' %>"
     required
-    minlength="10"
+    minlength="20"
     placeholder="Contá de qué trata la película y qué incluye la URL enviada por email..."
+    aria-describedby="description-hint"
+    aria-invalid="<%= errs.description ? 'true' : 'false' %>"
     data-error="description-error"
   ><%= current.description || '' %></textarea>
-  <div id="description-error" class="error-msg">
-    <span role="img" aria-label="Error">❌</span> Escribí una descripción de al menos 10 caracteres.
+  <div id="description-error" class="error-msg <%= errs.description ? 'is-visible' : '' %>" style="<%= errs.description ? 'display:block;' : '' %>">
+    <span role="img" aria-label="Error">❌</span> <%= errs.description?.msg || 'Escribí una descripción de al menos 20 caracteres.' %>
   </div>
 </div>
 
 <div class="field">
-  <label for="image">Afiche / Imagen de portada (JPG, PNG o WEBP)</label>
+  <label for="image">Afiche / Imagen de portada (JPG, JPEG, PNG o WEBP)</label>
   <div class="upload-box">
     <span class="muted" style="font-size: 0.85rem;">
       🎬 <%= current.image ? `Imagen actual: ${current.image}` : 'Subí una portada opcional para destacar tu película' %>
     </span>
-    <input id="image" name="image" type="file" accept="image/png, image/jpeg, image/webp">
+    <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/png,image/jpeg,image/webp" data-error="image-error">
+  </div>
+  <div id="image-error" class="error-msg <%= errs.image ? 'is-visible' : '' %>" style="<%= errs.image ? 'display:block;' : '' %>">
+    <span role="img" aria-label="Error">❌</span> <%= errs.image?.msg || 'Formato de imagen inválido. Usá JPG, JPEG, PNG o WEBP.' %>
   </div>
 </div>

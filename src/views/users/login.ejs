@@ -1,6 +1,8 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
+  <% const errs = typeof errors !== 'undefined' && errors ? errors : {}; %>
+
   <main class="container auth-center">
     <section class="login-card" aria-labelledby="login-heading">
       <div class="login-banner">
@@ -9,14 +11,14 @@
         <p class="muted" style="margin: 0; font-size: 0.875rem;">Ingresá para ver tus películas y reenviar tus URLs al mail.</p>
       </div>
 
-      <% if (errors && (errors.email || errors.password)) { %>
+      <% if (errs.email || errs.password) { %>
         <div class="alert-error" role="alert">
           <span role="img" aria-label="Error">❌</span>
-          <%= errors.email || errors.password %>
+          <%= errs.email?.msg || errs.email || errs.password?.msg || errs.password %>
         </div>
       <% } %>
 
-      <form action="/users/login" method="POST" class="form-stack" aria-labelledby="login-heading">
+      <form id="login-form" action="/users/login" method="POST" class="form-stack" aria-labelledby="login-heading" data-validate="login">
         <div class="field">
           <label for="login-email">Email <span aria-hidden="true">*</span></label>
           <span id="login-email-hint" class="hint">El correo con el que te registraste</span>
@@ -24,7 +26,7 @@
             id="login-email"
             name="email"
             type="email"
-            class="input-control"
+            class="input-control <%= errs.email ? 'user-invalid-fallback' : '' %>"
             autocomplete="username"
             spellcheck="false"
             enterkeyhint="next"
@@ -32,10 +34,11 @@
             value="<%= oldData?.email || '' %>"
             placeholder="camila@ejemplo.com"
             aria-describedby="login-email-hint"
+            aria-invalid="<%= errs.email ? 'true' : 'false' %>"
             data-error="login-email-error"
           >
-          <div id="login-email-error" class="error-msg">
-            <span role="img" aria-label="Error">❌</span> Ingresá un correo válido (ejemplo@correo.com).
+          <div id="login-email-error" class="error-msg" style="<%= errs.email ? 'display:block;' : '' %>">
+            <span role="img" aria-label="Error">❌</span> <%= errs.email?.msg || 'Ingresá un correo válido (ejemplo@correo.com).' %>
           </div>
         </div>
 
@@ -46,16 +49,17 @@
               id="current-password"
               name="password"
               type="password"
-              class="input-control"
+              class="input-control <%= errs.password ? 'user-invalid-fallback' : '' %>"
               autocomplete="current-password"
               enterkeyhint="done"
               required
+              aria-invalid="<%= errs.password ? 'true' : 'false' %>"
               data-error="login-password-error"
             >
             <button type="button" class="toggle-password" aria-controls="current-password" aria-pressed="false">Mostrar</button>
           </div>
-          <div id="login-password-error" class="error-msg">
-            <span role="img" aria-label="Error">❌</span> Ingresá tu contraseña.
+          <div id="login-password-error" class="error-msg" style="<%= errs.password ? 'display:block;' : '' %>">
+            <span role="img" aria-label="Error">❌</span> <%= errs.password?.msg || 'Ingresá tu contraseña.' %>
           </div>
         </div>
 

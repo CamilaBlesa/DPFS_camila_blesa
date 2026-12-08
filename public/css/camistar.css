@@ -1180,11 +1180,16 @@ textarea.input-control {
   cursor: pointer;
 }
 
-.error-msg {
+.error-msg,
+.server-error {
   display: none;
   color: var(--error-red);
   font-size: 0.82rem;
   font-weight: 600;
+}
+
+.server-error.is-visible {
+  display: block;
 }
 
 .field :is(:user-invalid, .user-invalid-fallback) {

@@ -82,6 +82,13 @@ Me apasiona combinar el desarrollo backend y frontend (Node.js, Express, MySQL/S
   1. Copiá `.env.example` a `.env` y colocá tu contraseña de MySQL (`DB_PASS`).
   2. Ejecutá `npm run db:init` (o importá `structure.sql` + `data.sql` desde MySQL Workbench).
 
+## ✅ Validaciones Back-end & Front-end (Sprint 7)
+
+- **Back-end (`express-validator` + Multer):**
+  - Usuarios ([validateUsersMiddleware.js](./src/middlewares/validateUsersMiddleware.js)): registro (nombre/apellido `>=2`, email válido y único en MySQL, contraseña `>=8` con mayúscula/minúscula/número, formato de avatar) y login.
+  - Productos ([validateProductsMiddleware.js](./src/middlewares/validateProductsMiddleware.js)): creación y edición de películas (nombre `>=5`, descripción `>=20`, categoría, precio `>=100`, extensión de imagen `JPG/JPEG/PNG/WEBP`).
+- **Front-end (JavaScript):** [`public/js/validations.js`](./public/js/validations.js) valida en tiempo real tras salir de cada campo, limpia errores al corregir y enfoca el primer campo inválido antes de enviar.
+
 ### ▶️ Cómo correr el proyecto localmente
 ```bash
 npm install

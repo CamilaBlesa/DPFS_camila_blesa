@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Op } = require('sequelize');
+const { validationResult } = require('express-validator');
 const db = require('../../database/models');
 const { formatMovie, resolveCategoryId, syncMovieEditions } = require('../services/catalogService');
 
@@ -11,6 +12,12 @@ function removeImageIfExists(filename) {
   const targetPath = path.join(productsImagesDir, path.basename(filename));
   if (fs.existsSync(targetPath)) {
     fs.unlinkSync(targetPath);
+  }
+}
+
+function cleanupUploadedFile(file) {
+  if (file?.path && fs.existsSync(file.path)) {
+    fs.unlinkSync(file.path);
   }
 }
 
@@ -64,6 +71,8 @@ const productsController = {
     res.render('products/productCreate', {
       pageTitle: 'Publicar película — CamiStar ★',
       activePage: 'create',
+      errors: {},
+      oldData: {},
     });
   },
 
@@ -103,6 +112,17 @@ const productsController = {
   // POST /products
   async store(req, res, next) {
     try {
+      const result = validationResult(req);
+      if (!result.isEmpty()) {
+        cleanupUploadedFile(req.file);
+        return res.status(400).render('products/productCreate', {
+          pageTitle: 'Publicar película — CamiStar ★',
+          activePage: 'create',
+          errors: result.mapped(),
+          oldData: req.body,
+        });
+      }
+
       const description = (req.body.description || '').trim();
       const categoryId = await resolveCategoryId(req.body.category);
 
@@ -124,6 +144,7 @@ const productsController = {
       await syncMovieEditions(newMovie, req.body.editions);
       return res.redirect(`/products/${newMovie.id}`);
     } catch (error) {
+      cleanupUploadedFile(req.file);
       return next(error);
     }
   },
@@ -147,6 +168,7 @@ const productsController = {
         pageTitle: `Editar ${record.name} — CamiStar ★`,
         activePage: 'products',
         movie: formatMovie(record),
+        errors: {},
       });
     } catch (error) {
       return next(error);
@@ -157,12 +179,27 @@ const productsController = {
   async update(req, res, next) {
     try {
       const id = Number(req.params.id);
-      const movie = await db.Movie.findByPk(id);
+      const movie = await db.Movie.findByPk(id, {
+        include: ['category', 'editions'],
+      });
 
       if (!movie) {
+        cleanupUploadedFile(req.file);
         return res.status(404).render('products/notFound', {
           pageTitle: 'Película no encontrada — CamiStar ★',
           activePage: 'products',
+        });
+      }
+
+      const result = validationResult(req);
+      if (!result.isEmpty()) {
+        cleanupUploadedFile(req.file);
+        const formatted = formatMovie(movie);
+        return res.status(400).render('products/productEdit', {
+          pageTitle: `Editar ${formatted.name} — CamiStar ★`,
+          activePage: 'products',
+          movie: { ...formatted, ...req.body, id },
+          errors: result.mapped(),
         });
       }
 
@@ -191,6 +228,7 @@ const productsController = {
       await syncMovieEditions(movie, req.body.editions);
       return res.redirect(`/products/${movie.id}`);
     } catch (error) {
+      cleanupUploadedFile(req.file);
       return next(error);
     }
   },

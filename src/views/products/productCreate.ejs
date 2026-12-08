@@ -9,8 +9,8 @@
         <p class="muted" style="margin: 0;">Completá los datos del título que se enviará por email con su URL privada.</p>
       </div>
 
-      <form action="/products" method="POST" enctype="multipart/form-data" class="form-stack" aria-labelledby="create-heading">
-        <%- include('../partials/productFormFields', { movie: null }) %>
+      <form id="product-form" action="/products" method="POST" enctype="multipart/form-data" class="form-stack" aria-labelledby="create-heading" data-validate="product">
+        <%- include('../partials/productFormFields', { movie: typeof oldData !== 'undefined' ? oldData : null, errors: typeof errors !== 'undefined' ? errors : {} }) %>
 
         <div class="hero-actions" style="margin-block-start: 0.5rem;">
           <button type="submit" class="btn btn-primary">Guardar película en CamiStar ★</button>

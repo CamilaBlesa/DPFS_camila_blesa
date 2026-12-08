@@ -9,8 +9,8 @@
         <p class="muted" style="margin: 0;">Modificá cualquier campo del catálogo y guardá los cambios.</p>
       </div>
 
-      <form action="/products/<%= movie.id %>?_method=PUT" method="POST" enctype="multipart/form-data" class="form-stack" aria-labelledby="edit-heading">
-        <%- include('../partials/productFormFields', { movie }) %>
+      <form id="product-form" action="/products/<%= movie.id %>?_method=PUT" method="POST" enctype="multipart/form-data" class="form-stack" aria-labelledby="edit-heading" data-validate="product">
+        <%- include('../partials/productFormFields', { movie, errors: typeof errors !== 'undefined' ? errors : {} }) %>
 
         <div class="hero-actions" style="margin-block-start: 0.5rem;">
           <button type="submit" class="btn btn-primary">Guardar cambios ★</button>

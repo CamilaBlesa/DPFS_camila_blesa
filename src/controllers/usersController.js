@@ -1,6 +1,14 @@
+const fs = require('fs');
 const bcrypt = require('bcryptjs');
+const { validationResult } = require('express-validator');
 const db = require('../../database/models');
 const { toSafeUser } = require('../services/catalogService');
+
+function cleanupUploadedFile(file) {
+  if (file?.path && fs.existsSync(file.path)) {
+    fs.unlinkSync(file.path);
+  }
+}
 
 const usersController = {
   // GET /users/login
@@ -17,9 +25,20 @@ const usersController = {
   // POST /users/login
   async processLogin(req, res, next) {
     try {
+      const result = validationResult(req);
       const email = (req.body.email || '').trim().toLowerCase();
-      const password = req.body.password || '';
 
+      if (!result.isEmpty()) {
+        return res.status(400).render('users/login', {
+          pageTitle: 'Iniciar sesión — CamiStar ★',
+          activePage: 'login',
+          errors: result.mapped(),
+          oldData: { email },
+          registeredOk: false,
+        });
+      }
+
+      const password = req.body.password || '';
       const userToLogin = await db.User.findOne({
         where: { email },
         include: ['role'],
@@ -29,7 +48,7 @@ const usersController = {
         return res.status(400).render('users/login', {
           pageTitle: 'Iniciar sesión — CamiStar ★',
           activePage: 'login',
-          errors: { email: 'No encontramos una cuenta con ese correo.' },
+          errors: { email: { msg: 'No encontramos una cuenta con ese correo.' } },
           oldData: { email },
           registeredOk: false,
         });
@@ -43,7 +62,7 @@ const usersController = {
         return res.status(400).render('users/login', {
           pageTitle: 'Iniciar sesión — CamiStar ★',
           activePage: 'login',
-          errors: { password: 'Las credenciales no coinciden. Revisá tu contraseña.' },
+          errors: { password: { msg: 'Las credenciales no coinciden. Revisá tu contraseña.' } },
           oldData: { email },
           registeredOk: false,
         });
@@ -77,32 +96,21 @@ const usersController = {
   // POST /users/register
   async processRegister(req, res, next) {
     try {
+      const result = validationResult(req);
+      if (!result.isEmpty()) {
+        cleanupUploadedFile(req.file);
+        return res.status(400).render('users/register', {
+          pageTitle: 'Crear cuenta — CamiStar ★',
+          activePage: 'register',
+          errors: result.mapped(),
+          oldData: req.body,
+        });
+      }
+
       const firstName = (req.body.firstName || '').trim();
       const lastName = (req.body.lastName || '').trim();
       const email = (req.body.email || '').trim().toLowerCase();
       const password = req.body.password || '';
-
-      const errors = {};
-      if (!firstName) errors.firstName = 'Ingresá tu nombre.';
-      if (!lastName) errors.lastName = 'Ingresá tu apellido.';
-      if (!email) errors.email = 'Ingresá un correo válido.';
-      if (!password || password.length < 8) {
-        errors.password = 'La contraseña debe tener al menos 8 caracteres.';
-      }
-
-      if (email) {
-        const existing = await db.User.findOne({ where: { email } });
-        if (existing) errors.email = 'Ya existe una cuenta registrada con este email.';
-      }
-
-      if (Object.keys(errors).length > 0) {
-        return res.status(400).render('users/register', {
-          pageTitle: 'Crear cuenta — CamiStar ★',
-          activePage: 'register',
-          errors,
-          oldData: { firstName, lastName, email },
-        });
-      }
 
       const [customerRole] = await db.Role.findOrCreate({ where: { name: 'customer' } });
 
@@ -119,6 +127,7 @@ const usersController = {
       req.session.userLogged = toSafeUser(reloaded);
       return res.redirect('/users/profile');
     } catch (error) {
+      cleanupUploadedFile(req.file);
       return next(error);
     }
   },

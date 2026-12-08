@@ -1,6 +1,8 @@
 <%- include('../partials/head') %>
 <%- include('../partials/header') %>
 
+  <% const errs = typeof errors !== 'undefined' && errors ? errors : {}; %>
+
   <main class="container auth-center">
     <section class="register-card" aria-labelledby="register-heading">
       <aside class="register-brand-panel">
@@ -21,14 +23,14 @@
         <h1 id="register-heading" class="page-title">Crear tu cuenta</h1>
         <p class="muted" style="margin-block: 0.35rem 1.25rem;">Usá el correo donde querés recibir los links de tus películas.</p>
 
-        <% if (errors && Object.keys(errors).length > 0) { %>
+        <% if (Object.keys(errs).length > 0) { %>
           <div class="alert-error" role="alert" style="margin-block-end: 1rem;">
             <span role="img" aria-label="Error">❌</span>
-            <%= Object.values(errors)[0] %>
+            <%= Object.values(errs)[0]?.msg || Object.values(errs)[0] %>
           </div>
         <% } %>
 
-        <form action="/users/register" method="POST" enctype="multipart/form-data" class="form-stack" aria-labelledby="register-heading">
+        <form id="register-form" action="/users/register" method="POST" enctype="multipart/form-data" class="form-stack" aria-labelledby="register-heading" data-validate="register">
           <div class="form-grid-2">
             <div class="field">
               <label for="firstName">Nombre <span aria-hidden="true">*</span></label>
@@ -36,15 +38,19 @@
                 id="firstName"
                 name="firstName"
                 type="text"
-                class="input-control"
+                class="input-control <%= errs.firstName ? 'user-invalid-fallback' : '' %>"
                 autocomplete="given-name"
                 enterkeyhint="next"
                 required
+                minlength="2"
                 value="<%= oldData?.firstName || '' %>"
                 placeholder="Camila"
+                aria-invalid="<%= errs.firstName ? 'true' : 'false' %>"
                 data-error="firstName-error"
               >
-              <div id="firstName-error" class="error-msg"><span role="img" aria-label="Error">❌</span> Ingresá tu nombre.</div>
+              <div id="firstName-error" class="error-msg" style="<%= errs.firstName ? 'display:block;' : '' %>">
+                <span role="img" aria-label="Error">❌</span> <%= errs.firstName?.msg || 'Ingresá tu nombre (mínimo 2 caracteres).' %>
+              </div>
             </div>
 
             <div class="field">
@@ -53,15 +59,19 @@
                 id="lastName"
                 name="lastName"
                 type="text"
-                class="input-control"
+                class="input-control <%= errs.lastName ? 'user-invalid-fallback' : '' %>"
                 autocomplete="family-name"
                 enterkeyhint="next"
                 required
+                minlength="2"
                 value="<%= oldData?.lastName || '' %>"
                 placeholder="Blesa"
+                aria-invalid="<%= errs.lastName ? 'true' : 'false' %>"
                 data-error="lastName-error"
               >
-              <div id="lastName-error" class="error-msg"><span role="img" aria-label="Error">❌</span> Ingresá tu apellido.</div>
+              <div id="lastName-error" class="error-msg" style="<%= errs.lastName ? 'display:block;' : '' %>">
+                <span role="img" aria-label="Error">❌</span> <%= errs.lastName?.msg || 'Ingresá tu apellido (mínimo 2 caracteres).' %>
+              </div>
             </div>
           </div>
 
@@ -72,7 +82,7 @@
               id="reg-email"
               name="email"
               type="email"
-              class="input-control"
+              class="input-control <%= errs.email ? 'user-invalid-fallback' : '' %>"
               autocomplete="username"
               spellcheck="false"
               enterkeyhint="next"
@@ -80,10 +90,11 @@
               value="<%= oldData?.email || '' %>"
               placeholder="camila@ejemplo.com"
               aria-describedby="reg-email-hint"
+              aria-invalid="<%= errs.email ? 'true' : 'false' %>"
               data-error="reg-email-error"
             >
-            <div id="reg-email-error" class="error-msg">
-              <span role="img" aria-label="Error">❌</span> Ingresá un correo válido (por ejemplo: tuemail@ejemplo.com).
+            <div id="reg-email-error" class="error-msg" style="<%= errs.email ? 'display:block;' : '' %>">
+              <span role="img" aria-label="Error">❌</span> <%= errs.email?.msg || 'Ingresá un correo válido (por ejemplo: tuemail@ejemplo.com).' %>
             </div>
           </div>
 
@@ -98,34 +109,43 @@
                 id="new-password"
                 name="password"
                 type="password"
-                class="input-control"
+                class="input-control <%= errs.password ? 'user-invalid-fallback' : '' %>"
                 autocomplete="new-password"
                 minlength="8"
                 pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
                 enterkeyhint="done"
                 required
                 aria-describedby="password-rules"
+                aria-invalid="<%= errs.password ? 'true' : 'false' %>"
                 data-error="new-password-error"
               >
               <button type="button" class="toggle-password" aria-controls="new-password" aria-pressed="false">Mostrar</button>
             </div>
-            <div id="new-password-error" class="error-msg">
-              <span role="img" aria-label="Error">❌</span> La contraseña debe cumplir los requisitos de arriba.
+            <div id="new-password-error" class="error-msg" style="<%= errs.password ? 'display:block;' : '' %>">
+              <span role="img" aria-label="Error">❌</span> <%= errs.password?.msg || 'La contraseña debe cumplir los requisitos de arriba.' %>
             </div>
           </div>
 
           <div class="field">
-            <label for="avatar">Foto de perfil / Avatar (opcional)</label>
+            <label for="avatar">Foto de perfil / Avatar (opcional — JPG, JPEG, PNG o WEBP)</label>
             <div class="upload-box">
-              <span class="muted" style="font-size: 0.85rem;">📷 JPG o PNG para tu perfil</span>
-              <input id="avatar" name="avatar" type="file" accept="image/png, image/jpeg, image/webp">
+              <span class="muted" style="font-size: 0.85rem;">📷 Elegí una imagen para tu perfil</span>
+              <input id="avatar" name="avatar" type="file" accept=".jpg,.jpeg,.png,.webp,image/png,image/jpeg,image/webp" data-error="avatar-error">
+            </div>
+            <div id="avatar-error" class="error-msg" style="<%= errs.avatar ? 'display:block;' : '' %>">
+              <span role="img" aria-label="Error">❌</span> <%= errs.avatar?.msg || 'Formato de imagen inválido. Usá JPG, JPEG, PNG o WEBP.' %>
             </div>
           </div>
 
-          <label class="check-label" for="terms">
-            <input id="terms" name="terms" type="checkbox" required>
-            <span>Acepto los Términos y Condiciones y quiero recibir novedades rosa de CamiStar.</span>
-          </label>
+          <div class="field">
+            <label class="check-label" for="terms">
+              <input id="terms" name="terms" type="checkbox" required data-error="terms-error">
+              <span>Acepto los Términos y Condiciones y quiero recibir novedades rosa de CamiStar.</span>
+            </label>
+            <div id="terms-error" class="error-msg">
+              <span role="img" aria-label="Error">❌</span> Aceptá los términos para crear tu cuenta.
+            </div>
+          </div>
 
           <button type="submit" class="btn btn-primary btn-full">Crear mi cuenta CamiStar ★</button>
           <p style="text-align: center; margin: 0.25rem 0 0; font-size: 0.9rem;">
