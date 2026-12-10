@@ -13,6 +13,8 @@
   <p class="movie-desc"><%= movie.shortDesc || movie.description.slice(0, 82) + (movie.description.length > 82 ? '...' : '') %></p>
   <div class="movie-bottom">
     <span class="movie-price">$ <%= Number(movie.price).toLocaleString('es-AR') %></span>
-    <a class="btn btn-primary" href="/cart">+ Carrito</a>
+    <form action="/cart/add/<%= movie.id %>" method="POST" style="display:inline;">
+      <button type="submit" class="btn btn-primary">+ Carrito</button>
+    </form>
   </div>
 </article>

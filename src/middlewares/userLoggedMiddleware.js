@@ -4,6 +4,9 @@ const { toSafeUser, isDbUnavailable, readUsersJson } = require('../services/cata
 async function userLoggedMiddleware(req, res, next) {
   res.locals.isLogged = false;
   res.locals.userLogged = null;
+  res.locals.cartCount = Array.isArray(req.session?.cart)
+    ? req.session.cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0)
+    : 0;
 
   try {
     if (!req.session.userLogged && req.cookies?.userEmail) {

@@ -152,5 +152,25 @@
     "rating": "4.8",
     "badge": "4K · DRAMA",
     "featured": false
+  },
+  {
+    "id": 9,
+    "name": "Pelicula de prueba",
+    "description": "blablaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "shortDesc": "blablaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "image": "",
+    "category": "Comedia",
+    "editions": [
+      "Estándar HD (URL 7 días)",
+      "4K Ilimitada (URL permanente)",
+      "Pack Regalo (URL + Dedicatoria)"
+    ],
+    "price": 2000,
+    "director": "camiluchi",
+    "year": 2026,
+    "duration": "120",
+    "rating": "4.9",
+    "badge": "4K · URL EMAIL",
+    "featured": false
   }
 ]

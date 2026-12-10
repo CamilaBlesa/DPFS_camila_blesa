@@ -39,7 +39,7 @@
           <span class="badge badge-primary">ENVÍO POR EMAIL</span>
         </div>
 
-        <form action="/cart" method="GET" class="form-stack">
+        <form action="/cart/add/<%= movie.id %>" method="POST" class="form-stack">
           <div class="field">
             <label>Elegí tu formato de pase digital:</label>
             <div class="edition-options">
@@ -60,7 +60,7 @@
 
           <div class="hero-actions">
             <button type="submit" class="btn btn-primary">Comprar ahora y recibir URL por mail</button>
-            <a class="btn btn-secondary" href="/cart">🛒 Agregar al carrito</a>
+            <button type="submit" class="btn btn-secondary">🛒 Agregar al carrito</button>
           </div>
         </form>
 

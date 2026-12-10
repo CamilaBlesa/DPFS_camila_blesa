@@ -3,104 +3,134 @@
 
   <main class="container">
     <h1 class="page-title">Tu Carrito CamiStar ★</h1>
-    <p class="muted" style="margin-block: 0.35rem 1.75rem;">Revisá tus películas seleccionadas y confirmá el correo donde recibirás tus URLs privadas.</p>
+    <p class="muted" style="margin-block: 0.35rem 1.25rem;">Revisá tus películas seleccionadas y confirmá el correo donde recibirás tus URLs privadas.</p>
 
-    <div class="cart-layout">
-      <section class="cart-items" aria-label="Películas en tu carrito">
-        <article class="cart-item">
-          <div class="cart-thumb">▶<br>BARBIE (2023)</div>
-          <div class="cart-item-info">
-            <h2 style="font-size: 1.1rem; color: var(--text-plum);">Barbie: Edición Coleccionista</h2>
-            <p class="muted" style="margin: 0.2rem 0 0.5rem; font-size: 0.85rem;">4K Ilimitada · Link Permanente</p>
-            <span class="badge badge-pastel">✉ Envío inmediato por mail</span>
-          </div>
-          <div class="qty-stepper" aria-label="Cantidad">
-            <button type="button" class="btn-pastel" style="border:0; background:transparent; padding:0.15rem 0.4rem;" aria-label="Restar uno">−</button>
-            <span>1</span>
-            <button type="button" class="btn-pastel" style="border:0; background:transparent; padding:0.15rem 0.4rem;" aria-label="Sumar uno">+</button>
-          </div>
-          <div style="text-align: end;">
-            <div class="movie-price">$ 3.900</div>
-            <button type="button" style="border:0; background:transparent; color:var(--text-mauve); font-size:0.8rem; cursor:pointer; padding:0;">Eliminar ✕</button>
-          </div>
-        </article>
+    <% if (cartNotice) { %>
+      <div class="alert-<%= cartNotice.type === 'error' ? 'error' : cartNotice.type === 'info' ? 'info' : 'success' %>" role="status" style="margin-block-end: 1.25rem;">
+        <%= cartNotice.type === 'error' ? '❌' : cartNotice.type === 'info' ? '🗑️' : '✓' %> <%= cartNotice.text %>
+      </div>
+    <% } %>
 
-        <article class="cart-item">
-          <div class="cart-thumb">▶<br>LA LA LAND</div>
-          <div class="cart-item-info">
-            <h2 style="font-size: 1.1rem; color: var(--text-plum);">La La Land (Remaster)</h2>
-            <p class="muted" style="margin: 0.2rem 0 0.5rem; font-size: 0.85rem;">Full HD · Audio 5.1 + Sub ES</p>
-            <span class="badge badge-pastel">✉ Envío inmediato por mail</span>
-          </div>
-          <div class="qty-stepper" aria-label="Cantidad">
-            <button type="button" class="btn-pastel" style="border:0; background:transparent; padding:0.15rem 0.4rem;" aria-label="Restar uno">−</button>
-            <span>1</span>
-            <button type="button" class="btn-pastel" style="border:0; background:transparent; padding:0.15rem 0.4rem;" aria-label="Sumar uno">+</button>
-          </div>
-          <div style="text-align: end;">
-            <div class="movie-price">$ 2.800</div>
-            <button type="button" style="border:0; background:transparent; color:var(--text-mauve); font-size:0.8rem; cursor:pointer; padding:0;">Eliminar ✕</button>
-          </div>
-        </article>
-
-        <form action="/cart" method="GET" class="cart-item" style="justify-content: space-between;">
-          <div class="field" style="flex: 1 1 240px;">
-            <label for="coupon-code">Código de descuento</label>
-            <input id="coupon-code" name="coupon" type="text" class="input-control" value="CAMIPINK10" placeholder="Ej: CAMIPINK10">
-          </div>
-          <button type="submit" class="btn btn-secondary">Aplicar cupón</button>
-        </form>
+    <% if (!cartItems || cartItems.length === 0) { %>
+      <section class="how-banner" style="text-align: center; padding-block: 2.75rem;">
+        <h2 class="section-title">Tu carrito está vacío</h2>
+        <p class="muted" style="margin-block: 0.5rem 1.35rem;">Explorá el catálogo de CamiStar y agregá tu próxima película para recibir la URL por mail.</p>
+        <a class="btn btn-primary" href="/products">Explorar películas →</a>
       </section>
+    <% } else { %>
+      <div class="cart-layout">
+        <section class="cart-items" aria-label="Películas en tu carrito">
+          <% cartItems.forEach((item) => { %>
+            <article class="cart-item">
+              <a class="cart-thumb" href="/products/<%= item.id %>" style="text-decoration: none;">
+                ▶<br><%= item.name.slice(0, 18).toUpperCase() %>
+              </a>
+              <div class="cart-item-info">
+                <h2 style="font-size: 1.1rem; color: var(--text-plum);">
+                  <a href="/products/<%= item.id %>" style="text-decoration: none;"><%= item.name %></a>
+                </h2>
+                <p class="muted" style="margin: 0.2rem 0 0.5rem; font-size: 0.85rem;"><%= item.edition %></p>
+                <span class="badge badge-pastel">✉ Envío inmediato por mail</span>
+              </div>
 
-      <aside class="summary-card" aria-labelledby="summary-heading">
-        <h2 id="summary-heading" class="section-title">Resumen de compra</h2>
+              <div class="qty-stepper" aria-label="Cantidad">
+                <form action="/cart/update/<%= encodeURIComponent(item.key) %>" method="POST" style="display:inline;">
+                  <input type="hidden" name="delta" value="-1">
+                  <button type="submit" class="qty-btn" aria-label="Restar uno">−</button>
+                </form>
+                <span><%= item.qty %></span>
+                <form action="/cart/update/<%= encodeURIComponent(item.key) %>" method="POST" style="display:inline;">
+                  <input type="hidden" name="delta" value="1">
+                  <button type="submit" class="qty-btn" aria-label="Sumar uno">+</button>
+                </form>
+              </div>
 
-        <form action="/products" method="GET" class="form-stack" aria-labelledby="summary-heading" data-validate="cart">
-          <div class="field">
-            <label for="delivery-email">✉ Email donde recibirás tus URLs <span aria-hidden="true">*</span></label>
-            <span id="delivery-hint" class="hint">¿Es un regalo? Podés ingresar el mail de quien recibe.</span>
-            <input
-              id="delivery-email"
-              name="deliveryEmail"
-              type="email"
-              class="input-control"
-              autocomplete="email"
-              spellcheck="false"
-              enterkeyhint="done"
-              required
-              placeholder="camila@ejemplo.com"
-              aria-describedby="delivery-hint"
-              data-error="delivery-email-error"
-            >
-            <div id="delivery-email-error" class="error-msg">
-              <span role="img" aria-label="Error">❌</span> Ingresá un correo válido (ej: camila@ejemplo.com) para enviarte las URLs.
-            </div>
+              <div style="text-align: end;">
+                <div class="movie-price">$ <%= (item.price * item.qty).toLocaleString('es-AR') %></div>
+                <form action="/cart/remove/<%= encodeURIComponent(item.key) %>" method="POST" style="display:inline;">
+                  <button type="submit" class="btn-remove-item">Eliminar ✕</button>
+                </form>
+              </div>
+            </article>
+          <% }) %>
+
+          <div class="cart-item" style="flex-direction: column; align-items: stretch; gap: 0.65rem;">
+            <form action="/cart/coupon" method="POST" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
+              <div class="field" style="flex: 1 1 240px;">
+                <label for="coupon-code">Código de descuento</label>
+                <input
+                  id="coupon-code"
+                  name="coupon"
+                  type="text"
+                  class="input-control"
+                  value="<%= coupon ? coupon.code : '' %>"
+                  placeholder="Ej: CAMIPINK10"
+                >
+              </div>
+              <button type="submit" class="btn btn-secondary">Aplicar cupón</button>
+            </form>
+
+            <% if (couponFeedback) { %>
+              <p class="coupon-feedback <%= couponFeedback.type === 'error' ? 'is-err' : 'is-ok' %>" role="status">
+                <%= couponFeedback.type === 'error' ? '❌' : '✓' %> <%= couponFeedback.text %>
+              </p>
+            <% } %>
           </div>
+        </section>
 
-          <div class="summary-breakdown">
-            <div class="summary-row">
-              <span class="muted">Subtotal (2 películas)</span>
-              <strong>$ 6.700</strong>
-            </div>
-            <div class="summary-row">
-              <span class="muted">Descuento CAMIPINK10 (-10%)</span>
-              <strong style="color: var(--pink-primary);">− $ 670</strong>
-            </div>
-            <div class="summary-row">
-              <span class="muted">Envío digital de URL por email</span>
-              <strong style="color: var(--pink-deep);">GRATIS</strong>
-            </div>
-            <div class="summary-row summary-total">
-              <span>Total final</span>
-              <span>$ 6.030 ARS</span>
-            </div>
-          </div>
+        <aside class="summary-card" aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="section-title">Resumen de compra</h2>
 
-          <button type="submit" class="btn btn-primary btn-full">Finalizar compra y enviar URLs →</button>
-          <a href="/products" class="btn btn-secondary btn-full">← Seguir explorando películas</a>
-        </form>
-      </aside>
-    </div>
+          <form action="/cart/checkout" method="POST" class="form-stack" aria-labelledby="summary-heading" data-validate="cart">
+            <div class="field">
+              <label for="delivery-email">✉ Email donde recibirás tus URLs <span aria-hidden="true">*</span></label>
+              <span id="delivery-hint" class="hint">¿Es un regalo? Podés ingresar el mail de quien recibe.</span>
+              <input
+                id="delivery-email"
+                name="deliveryEmail"
+                type="email"
+                class="input-control"
+                autocomplete="email"
+                spellcheck="false"
+                enterkeyhint="done"
+                required
+                value="<%= typeof userLogged !== 'undefined' && userLogged ? userLogged.email : '' %>"
+                placeholder="camila@ejemplo.com"
+                aria-describedby="delivery-hint"
+                data-error="delivery-email-error"
+              >
+              <div id="delivery-email-error" class="error-msg">
+                <span role="img" aria-label="Error">❌</span> Ingresá un correo válido (ej: camila@ejemplo.com) para enviarte las URLs.
+              </div>
+            </div>
+
+            <div class="summary-breakdown">
+              <div class="summary-row">
+                <span class="muted">Subtotal (<%= cartCount %> <%= cartCount === 1 ? 'película' : 'películas' %>)</span>
+                <strong>$ <%= subtotal.toLocaleString('es-AR') %></strong>
+              </div>
+              <% if (coupon) { %>
+                <div class="summary-row">
+                  <span class="muted">Descuento <%= coupon.code %> (-<%= coupon.percent %>%)</span>
+                  <strong style="color: var(--pink-primary);">− $ <%= discountAmount.toLocaleString('es-AR') %></strong>
+                </div>
+              <% } %>
+              <div class="summary-row">
+                <span class="muted">Envío digital de URL por email</span>
+                <strong style="color: var(--pink-deep);">GRATIS</strong>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Total final</span>
+                <span>$ <%= total.toLocaleString('es-AR') %> ARS</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Finalizar compra y enviar URLs →</button>
+            <a href="/products" class="btn btn-secondary btn-full">← Seguir explorando películas</a>
+          </form>
+        </aside>
+      </div>
+    <% } %>
   </main>
 
 <%- include('../partials/footer') %>

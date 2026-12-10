@@ -45,7 +45,7 @@
             <li><a class="nav-register" href="/users/register" <% if (activePage === 'register') { %>aria-current="page"<% } %>>Crear cuenta</a></li>
           <% } %>
 
-          <li><a class="nav-cart" href="/cart" <% if (activePage === 'cart') { %>aria-current="page"<% } %>>🛒 Carrito (2)</a></li>
+          <li><a class="nav-cart" href="/cart" <% if (activePage === 'cart') { %>aria-current="page"<% } %>>🛒 Carrito (<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>)</a></li>
         </ul>
       </nav>
     </div>

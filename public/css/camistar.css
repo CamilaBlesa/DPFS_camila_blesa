@@ -1086,6 +1086,70 @@ textarea.input-control {
   font-weight: 600;
 }
 
+.alert-success {
+  background-color: #edf9f1;
+  border: 1.5px solid var(--valid-green);
+  color: #14632b;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.alert-info {
+  background-color: var(--bg-petal);
+  border: 1.5px solid var(--border-pastel);
+  color: var(--pink-deep);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.coupon-feedback {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.coupon-feedback.is-ok {
+  background-color: #edf9f1;
+  color: #14632b;
+  border: 1px solid #a8dfb8;
+}
+
+.coupon-feedback.is-err {
+  background-color: var(--error-bg);
+  color: var(--error-red);
+  border: 1px solid var(--error-red);
+}
+
+.qty-btn {
+  border: 0;
+  background: transparent;
+  color: var(--pink-deep);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.15rem 0.45rem;
+}
+
+.btn-remove-item {
+  border: 0;
+  background: transparent;
+  color: var(--text-mauve);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.btn-remove-item:hover {
+  color: var(--error-red);
+}
+
 .nav-user-pill {
   display: inline-flex;
   align-items: center;
