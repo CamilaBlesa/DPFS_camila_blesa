@@ -6,13 +6,15 @@
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
-    "db:init": "node database/initDb.js"
+    "db:init": "node database/initDb.js",
+    "build:dashboard": "npm --prefix dashboard run build"
   },
   "author": "Camila Blesa",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "ejs": "^3.1.10",
     "express": "^4.21.2",

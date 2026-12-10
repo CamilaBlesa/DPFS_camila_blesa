@@ -89,6 +89,15 @@ Me apasiona combinar el desarrollo backend y frontend (Node.js, Express, MySQL/S
   - Productos ([validateProductsMiddleware.js](./src/middlewares/validateProductsMiddleware.js)): creación y edición de películas (nombre `>=5`, descripción `>=20`, categoría, precio `>=100`, extensión de imagen `JPG/JPEG/PNG/WEBP`).
 - **Front-end (JavaScript):** [`public/js/validations.js`](./public/js/validations.js) valida en tiempo real tras salir de cada campo, limpia errores al corregir y enfoca el primer campo inválido antes de enviar.
 
+## 📊 APIs REST & Dashboard React (Sprint 8)
+
+- **Endpoints JSON (`/api`):**
+  - `GET /api/users` y `GET /api/users/:id` ([usersApiController.js](./src/controllers/api/usersApiController.js))
+  - `GET /api/products` y `GET /api/products/:id` ([productsApiController.js](./src/controllers/api/productsApiController.js))
+- **Dashboard en React + Vite (`dashboard/`):**
+  - 4 tarjetas de totales (películas, usuarios, categorías, último estreno), detalle de la última película creada, desglose por categoría y tabla responsive de catálogo.
+  - Disponible directamente en `http://localhost:3000/dashboard` (o en modo dev Vite: `cd dashboard && npm run dev` → `http://localhost:5173`).
+
 ### ▶️ Cómo correr el proyecto localmente
 ```bash
 npm install
