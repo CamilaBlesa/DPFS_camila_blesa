@@ -1,5 +1,5 @@
 const db = require('../../database/models');
-const { toSafeUser } = require('../services/catalogService');
+const { toSafeUser, isDbUnavailable, readUsersJson } = require('../services/catalogService');
 
 async function userLoggedMiddleware(req, res, next) {
   res.locals.isLogged = false;
@@ -7,10 +7,19 @@ async function userLoggedMiddleware(req, res, next) {
 
   try {
     if (!req.session.userLogged && req.cookies?.userEmail) {
-      const userFromCookie = await db.User.findOne({
-        where: { email: String(req.cookies.userEmail).trim().toLowerCase() },
-        include: ['role'],
-      });
+      const targetEmail = String(req.cookies.userEmail).trim().toLowerCase();
+      let userFromCookie = null;
+      try {
+        userFromCookie = await db.User.findOne({
+          where: { email: targetEmail },
+          include: ['role'],
+        });
+      } catch (dbErr) {
+        if (!isDbUnavailable(dbErr)) throw dbErr;
+        userFromCookie =
+          readUsersJson().find((u) => String(u.email || '').toLowerCase() === targetEmail) || null;
+      }
+
       if (userFromCookie) {
         req.session.userLogged = toSafeUser(userFromCookie);
       }
@@ -21,7 +30,7 @@ async function userLoggedMiddleware(req, res, next) {
       res.locals.userLogged = req.session.userLogged;
     }
   } catch (error) {
-    // Si MySQL aún no fue inicializado, permitimos renderizar el resto con seguridad sin romper la cookie check
+    // No interrumpimos la navegación si fallara la lectura de sesión/cookie
   }
 
   next();

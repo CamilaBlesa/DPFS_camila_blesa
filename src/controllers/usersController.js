@@ -2,7 +2,12 @@ const fs = require('fs');
 const bcrypt = require('bcryptjs');
 const { validationResult } = require('express-validator');
 const db = require('../../database/models');
-const { toSafeUser } = require('../services/catalogService');
+const {
+  toSafeUser,
+  isDbUnavailable,
+  readUsersJson,
+  writeUsersJson,
+} = require('../services/catalogService');
 
 function cleanupUploadedFile(file) {
   if (file?.path && fs.existsSync(file.path)) {
@@ -39,10 +44,15 @@ const usersController = {
       }
 
       const password = req.body.password || '';
-      const userToLogin = await db.User.findOne({
-        where: { email },
-        include: ['role'],
-      });
+      let userToLogin = null;
+
+      try {
+        userToLogin = await db.User.findOne({ where: { email }, include: ['role'] });
+      } catch (dbErr) {
+        if (!isDbUnavailable(dbErr)) throw dbErr;
+        userToLogin =
+          readUsersJson().find((u) => String(u.email || '').toLowerCase() === email) || null;
+      }
 
       if (!userToLogin) {
         return res.status(400).render('users/login', {
@@ -111,20 +121,48 @@ const usersController = {
       const lastName = (req.body.lastName || '').trim();
       const email = (req.body.email || '').trim().toLowerCase();
       const password = req.body.password || '';
+      const hashedPassword = bcrypt.hashSync(password, 10);
+      const avatar = req.file ? req.file.filename : 'default-avatar.svg';
 
-      const [customerRole] = await db.Role.findOrCreate({ where: { name: 'customer' } });
+      try {
+        const [customerRole] = await db.Role.findOrCreate({ where: { name: 'customer' } });
+        const createdUser = await db.User.create({
+          firstName,
+          lastName,
+          email,
+          password: hashedPassword,
+          avatar,
+          roleId: customerRole.id,
+        });
+        const reloaded = await db.User.findByPk(createdUser.id, { include: ['role'] });
+        req.session.userLogged = toSafeUser(reloaded);
+      } catch (dbErr) {
+        if (!isDbUnavailable(dbErr)) throw dbErr;
+        const all = readUsersJson();
+        if (all.some((u) => String(u.email || '').toLowerCase() === email)) {
+          cleanupUploadedFile(req.file);
+          return res.status(400).render('users/register', {
+            pageTitle: 'Crear cuenta — CamiStar ★',
+            activePage: 'register',
+            errors: { email: { msg: 'Ya existe una cuenta registrada con este email.' } },
+            oldData: req.body,
+          });
+        }
+        const maxId = all.reduce((max, u) => Math.max(max, Number(u.id) || 0), 0);
+        const created = {
+          id: maxId + 1,
+          firstName,
+          lastName,
+          email,
+          password: hashedPassword,
+          avatar,
+          role: 'customer',
+        };
+        all.push(created);
+        writeUsersJson(all);
+        req.session.userLogged = toSafeUser(created);
+      }
 
-      const createdUser = await db.User.create({
-        firstName,
-        lastName,
-        email,
-        password: bcrypt.hashSync(password, 10),
-        avatar: req.file ? req.file.filename : 'default-avatar.svg',
-        roleId: customerRole.id,
-      });
-
-      const reloaded = await db.User.findByPk(createdUser.id, { include: ['role'] });
-      req.session.userLogged = toSafeUser(reloaded);
       return res.redirect('/users/profile');
     } catch (error) {
       cleanupUploadedFile(req.file);

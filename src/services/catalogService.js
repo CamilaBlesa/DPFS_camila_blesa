@@ -1,4 +1,30 @@
+const fs = require('fs');
+const path = require('path');
 const db = require('../../database/models');
+
+const productsJsonPath = path.join(__dirname, '..', 'data', 'products.json');
+const usersJsonPath = path.join(__dirname, '..', 'data', 'users.json');
+
+function isDbUnavailable(error) {
+  const code = error?.original?.code || error?.parent?.code || error?.code || '';
+  const name = error?.name || '';
+  return (
+    name === 'SequelizeConnectionRefusedError' ||
+    name === 'SequelizeAccessDeniedError' ||
+    name === 'SequelizeConnectionError' ||
+    code === 'ECONNREFUSED' ||
+    code === 'ER_ACCESS_DENIED_ERROR' ||
+    code === 'ER_BAD_DB_ERROR'
+  );
+}
+
+function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+}
+
+function writeJson(filePath, data) {
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+}
 
 function formatMovie(movieInstance) {
   if (!movieInstance) return null;
@@ -9,8 +35,10 @@ function formatMovie(movieInstance) {
     description: plain.description,
     shortDesc: plain.shortDesc || '',
     image: plain.image || '',
-    category: plain.category?.name || 'Comedia',
-    editions: Array.isArray(plain.editions) ? plain.editions.map((e) => e.name) : [],
+    category: plain.category?.name || plain.category || 'Comedia',
+    editions: Array.isArray(plain.editions)
+      ? plain.editions.map((e) => (typeof e === 'string' ? e : e.name))
+      : [],
     price: Number(plain.price),
     director: plain.director || 'Equipo CamiStar',
     year: plain.year || 2026,
@@ -61,13 +89,19 @@ function toSafeUser(userInstance) {
     lastName: plain.lastName,
     email: plain.email,
     avatar: plain.avatar || 'default-avatar.svg',
-    role: plain.role?.name || 'customer',
+    role: plain.role?.name || plain.role || 'customer',
   };
 }
 
 module.exports = {
   formatMovie,
+  normalizeEditionNames,
   resolveCategoryId,
   syncMovieEditions,
   toSafeUser,
+  isDbUnavailable,
+  readProductsJson: () => readJson(productsJsonPath),
+  writeProductsJson: (data) => writeJson(productsJsonPath, data),
+  readUsersJson: () => readJson(usersJsonPath),
+  writeUsersJson: (data) => writeJson(usersJsonPath, data),
 };

@@ -1,13 +1,20 @@
 const db = require('../../../database/models');
+const { isDbUnavailable, readUsersJson } = require('../../services/catalogService');
 
 const usersApiController = {
   // GET /api/users
   async list(req, res) {
     try {
-      const users = await db.User.findAll({
-        attributes: ['id', 'firstName', 'lastName', 'email'],
-        order: [['id', 'ASC']],
-      });
+      let users;
+      try {
+        users = await db.User.findAll({
+          attributes: ['id', 'firstName', 'lastName', 'email'],
+          order: [['id', 'ASC']],
+        });
+      } catch (dbErr) {
+        if (!isDbUnavailable(dbErr)) throw dbErr;
+        users = readUsersJson();
+      }
 
       const payload = users.map((u) => ({
         id: u.id,
@@ -29,10 +36,17 @@ const usersApiController = {
   async detail(req, res) {
     try {
       const id = Number(req.params.id);
-      const user = await db.User.findByPk(id, {
-        attributes: ['id', 'firstName', 'lastName', 'email', 'avatar', 'created_at'],
-        include: ['role'],
-      });
+      let user = null;
+
+      try {
+        user = await db.User.findByPk(id, {
+          attributes: ['id', 'firstName', 'lastName', 'email', 'avatar', 'created_at'],
+          include: ['role'],
+        });
+      } catch (dbErr) {
+        if (!isDbUnavailable(dbErr)) throw dbErr;
+        user = readUsersJson().find((u) => u.id === id) || null;
+      }
 
       if (!user) {
         return res.status(404).json({ error: 'Usuario no encontrado.' });
@@ -45,8 +59,8 @@ const usersApiController = {
         email: user.email,
         avatar: user.avatar,
         avatarUrl: `/images/users/${user.avatar || 'default-avatar.svg'}`,
-        role: user.role?.name || 'customer',
-        createdAt: user.created_at,
+        role: user.role?.name || user.role || 'customer',
+        createdAt: user.created_at || null,
       });
     } catch (error) {
       return res.status(500).json({ error: 'No se pudo consultar el detalle del usuario.' });

@@ -1,44 +1,52 @@
 const db = require('../../../database/models');
-const { formatMovie } = require('../../services/catalogService');
+const { formatMovie, isDbUnavailable, readProductsJson } = require('../../services/catalogService');
 
 const productsApiController = {
   // GET /api/products
   async list(req, res) {
     try {
-      const [movieRecords, categoryRecords] = await Promise.all([
-        db.Movie.findAll({
-          include: ['category', 'editions'],
-          order: [['id', 'ASC']],
-        }),
-        db.Category.findAll({
-          include: [{ model: db.Movie, as: 'movies', attributes: ['id'] }],
-          order: [['id', 'ASC']],
-        }),
-      ]);
-
+      let movies;
       const countByCategory = {};
-      for (const cat of categoryRecords) {
-        countByCategory[cat.name] = Array.isArray(cat.movies) ? cat.movies.length : 0;
+
+      try {
+        const [movieRecords, categoryRecords] = await Promise.all([
+          db.Movie.findAll({
+            include: ['category', 'editions'],
+            order: [['id', 'ASC']],
+          }),
+          db.Category.findAll({
+            include: [{ model: db.Movie, as: 'movies', attributes: ['id'] }],
+            order: [['id', 'ASC']],
+          }),
+        ]);
+
+        for (const cat of categoryRecords) {
+          countByCategory[cat.name] = Array.isArray(cat.movies) ? cat.movies.length : 0;
+        }
+        movies = movieRecords.map(formatMovie);
+      } catch (dbErr) {
+        if (!isDbUnavailable(dbErr)) throw dbErr;
+        movies = readProductsJson().map(formatMovie);
+        for (const movie of movies) {
+          countByCategory[movie.category] = (countByCategory[movie.category] || 0) + 1;
+        }
       }
 
-      const products = movieRecords.map((record) => {
-        const movie = formatMovie(record);
-        return {
-          id: movie.id,
-          name: movie.name,
-          description: movie.description,
-          price: movie.price,
-          director: movie.director,
-          year: movie.year,
-          duration: movie.duration,
-          rating: movie.rating,
-          badge: movie.badge,
-          category: movie.category,
-          dbRelations: ['category', 'editions'],
-          editions: movie.editions,
-          detail: `/api/products/${movie.id}`,
-        };
-      });
+      const products = movies.map((movie) => ({
+        id: movie.id,
+        name: movie.name,
+        description: movie.description,
+        price: movie.price,
+        director: movie.director,
+        year: movie.year,
+        duration: movie.duration,
+        rating: movie.rating,
+        badge: movie.badge,
+        category: movie.category,
+        dbRelations: ['category', 'editions'],
+        editions: movie.editions,
+        detail: `/api/products/${movie.id}`,
+      }));
 
       return res.status(200).json({
         count: products.length,
@@ -54,15 +62,21 @@ const productsApiController = {
   async detail(req, res) {
     try {
       const id = Number(req.params.id);
-      const record = await db.Movie.findByPk(id, {
-        include: ['category', 'editions'],
-      });
+      let movie = null;
 
-      if (!record) {
+      try {
+        const record = await db.Movie.findByPk(id, { include: ['category', 'editions'] });
+        if (record) movie = formatMovie(record);
+      } catch (dbErr) {
+        if (!isDbUnavailable(dbErr)) throw dbErr;
+        const found = readProductsJson().find((p) => p.id === id);
+        if (found) movie = formatMovie(found);
+      }
+
+      if (!movie) {
         return res.status(404).json({ error: 'Película no encontrada.' });
       }
 
-      const movie = formatMovie(record);
       return res.status(200).json({
         ...movie,
         imageUrl: movie.image ? `/images/products/${movie.image}` : null,

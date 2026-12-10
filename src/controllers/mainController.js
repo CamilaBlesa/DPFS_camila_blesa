@@ -1,14 +1,21 @@
 const db = require('../../database/models');
-const { formatMovie } = require('../services/catalogService');
+const { formatMovie, isDbUnavailable, readProductsJson } = require('../services/catalogService');
 
 const mainController = {
   async home(req, res, next) {
     try {
-      const records = await db.Movie.findAll({
-        include: ['category', 'editions'],
-        order: [['id', 'ASC']],
-      });
-      const products = records.map(formatMovie);
+      let products;
+      try {
+        const records = await db.Movie.findAll({
+          include: ['category', 'editions'],
+          order: [['id', 'ASC']],
+        });
+        products = records.map(formatMovie);
+      } catch (dbErr) {
+        if (!isDbUnavailable(dbErr)) throw dbErr;
+        products = readProductsJson().map(formatMovie);
+      }
+
       const heroMovie = products.find((p) => p.featured) || products[0] || null;
       const featuredMovies = products.filter((p) => p.featured).slice(0, 4);
       const recommendedMovies = products.filter((p) => !p.featured).slice(0, 4);
